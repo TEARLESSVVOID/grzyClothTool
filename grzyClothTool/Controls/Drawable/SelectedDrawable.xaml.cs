@@ -248,7 +248,7 @@ namespace grzyClothTool.Controls
             }
             catch (Exception ex)
             {
-                LogHelper.Log($"Error displaying texture preview: {ex.Message}", LogType.Error);
+                LogHelper.Log($"显示贴图预览时出错：{ex.Message}", LogType.Error);
             }
 
         }
@@ -411,7 +411,7 @@ namespace grzyClothTool.Controls
             {
                 if (SelectedDraw == null)
                 {
-                    LogHelper.Log($"Cannot process {propertyName}: No drawable selected", LogType.Warning);
+                    LogHelper.Log($"无法处理 {propertyName}：未选择模型", LogType.Warning);
                     return;
                 }
 
@@ -421,7 +421,7 @@ namespace grzyClothTool.Controls
                 if (isExternal)
                 {
                     finalPath = sourceFilePath;
-                    LogHelper.Log($"Using original path for {propertyName}: {finalPath}", LogType.Info);
+                    LogHelper.Log($"对 {propertyName} 使用原始路径：{finalPath}", LogType.Info);
                 }
                 else
                 {
@@ -429,12 +429,12 @@ namespace grzyClothTool.Controls
                     {
                         "FirstPersonPath" => "_firstperson",
                         "ClothPhysicsPath" => "_cloth",
-                        _ => throw new ArgumentException($"Unknown property: {propertyName}")
+                        _ => throw new ArgumentException($"未知属性：{propertyName}")
                     };
 
                     var fileNameWithoutExtension = $"{SelectedDraw.Id}{suffix}";
                     finalPath = await FileHelper.CopyToProjectAssetsWithReplaceAsync(sourceFilePath, fileNameWithoutExtension);
-                    LogHelper.Log($"Copied {propertyName} file to project assets: {finalPath}", LogType.Info);
+                    LogHelper.Log($"已将 {propertyName} 文件复制到项目资源：{finalPath}", LogType.Info);
                 }
 
                 if (propertyName == "FirstPersonPath")
@@ -450,7 +450,7 @@ namespace grzyClothTool.Controls
             }
             catch (Exception ex)
             {
-                LogHelper.Log($"Failed to process {propertyName} file: {ex.Message}. Using original path.", LogType.Warning);
+                LogHelper.Log($"处理 {propertyName} 文件失败：{ex.Message}。使用原始路径。", LogType.Warning);
                 
                 if (propertyName == "FirstPersonPath")
                 {
@@ -603,7 +603,7 @@ namespace grzyClothTool.Controls
                     }
                     catch (Exception ex)
                     {
-                        LogHelper.Log($"Failed to delete file {texture.FullFilePath}: {ex.Message}", LogType.Warning);
+                        LogHelper.Log($"删除文件 {texture.FullFilePath} 失败：{ex.Message}", LogType.Warning);
                     }
                 }
             }
@@ -632,13 +632,13 @@ namespace grzyClothTool.Controls
             int remainingTextures = GlobalConstants.MAX_DRAWABLE_TEXTURES - SelectedDraw.Textures.Count;
             if (remainingTextures <= 0)
             {
-                Show($"You can't have more than {GlobalConstants.MAX_DRAWABLE_TEXTURES} textures per drawable!", "Error", CustomMessageBoxButtons.OKOnly, CustomMessageBoxIcon.Error);
+                Show($"每个模型不能超过 {GlobalConstants.MAX_DRAWABLE_TEXTURES} 张贴图！", "错误", CustomMessageBoxButtons.OKOnly, CustomMessageBoxIcon.Error);
                 return;
             }
 
             OpenFileDialog files = new()
             {
-                Title = $"Select textures",
+                Title = $"选择贴图",
                 Filter = "Texture files (*.ytd)|*.ytd|Image files (*.jpg;*.png;*.dds)|*.jpg;*.png;*.dds",
                 Multiselect = true
             };
@@ -655,7 +655,7 @@ namespace grzyClothTool.Controls
                     {
                         // break the loop and show which texture was the last one
                         Show($"Reached the limit of {GlobalConstants.MAX_DRAWABLE_TEXTURES} textures. Last added texture: {Path.GetFileName(file)}.", "Info", CustomMessageBoxButtons.OKOnly, CustomMessageBoxIcon.Warning);
-                        LogHelper.Log($"Reached the limit of {GlobalConstants.MAX_DRAWABLE_TEXTURES} textures. Last added texture: {Path.GetFileName(file)}.", LogType.Warning);
+                        LogHelper.Log($"已达到 {GlobalConstants.MAX_DRAWABLE_TEXTURES} 张贴图的上限。最后添加的贴图：{Path.GetFileName(file)}。", LogType.Warning);
                         break;
                     }
 
@@ -674,7 +674,7 @@ namespace grzyClothTool.Controls
                         }
                         catch (Exception ex)
                         {
-                            LogHelper.Log($"Failed to copy texture to project assets: {ex.Message}. Using original path.", LogType.Warning);
+                            LogHelper.Log($"将贴图复制到项目资源失败：{ex.Message}。使用原始路径。", LogType.Warning);
                             texturePath = file;
                         }
                     }
@@ -700,7 +700,7 @@ namespace grzyClothTool.Controls
 
             if (!allOptimized && !noneOptimized)
             {
-                Show("Some textures are already optimized while others are not. Please select textures with the same state.", "Warning", CustomMessageBoxButtons.OKOnly, CustomMessageBoxIcon.Warning);
+                Show("部分贴图已优化而其他贴图未优化。请选择状态一致的贴图。", "警告", CustomMessageBoxButtons.OKOnly, CustomMessageBoxIcon.Warning);
                 return;
             }
 
@@ -744,7 +744,7 @@ namespace grzyClothTool.Controls
             }
             catch (Exception ex)
             {
-                LogHelper.Log($"Error: {ex.Message}", LogType.Error);
+                LogHelper.Log($"错误：{ex.Message}", LogType.Error);
                 e.Effects = DragDropEffects.None;
             }
             
@@ -789,7 +789,7 @@ namespace grzyClothTool.Controls
             }
             catch (Exception ex)
             {
-                LogHelper.Log($"Error: {ex.Message}", LogType.Error);
+                LogHelper.Log($"错误：{ex.Message}", LogType.Error);
                 e.Effects = DragDropEffects.None;
             }
             
@@ -882,7 +882,7 @@ namespace grzyClothTool.Controls
                     }
                     else
                     {
-                        LogHelper.Log($"Could not add textures", LogType.Error);
+                        LogHelper.Log($"无法添加贴图", LogType.Error);
                         e.Handled = true;
                         return;
                     }
@@ -904,11 +904,11 @@ namespace grzyClothTool.Controls
 
                 if (inaccessibleFiles.Count > 0)
                 {
-                    var message = $"The following texture file(s) could not be accessed:\n\n" +
+                    var message = $"以下贴图文件无法访问：\n\n" +
                                   string.Join("\n", inaccessibleFiles.Select(Path.GetFileName)) +
-                                  "\n\nThey may be virtual paths. Please extract them to a folder first and drag from there.";
+                                  "\n\n它们可能是虚拟路径。请先将其提取到文件夹，再从那里拖入。";
                     
-                    Show(message, "Files Not Accessible", 
+                    Show(message, "文件无法访问", 
                         CustomMessageBoxButtons.OKOnly, 
                         CustomMessageBoxIcon.Warning);
                 }
@@ -922,7 +922,7 @@ namespace grzyClothTool.Controls
                 int remainingTextures = GlobalConstants.MAX_DRAWABLE_TEXTURES - SelectedDraw.Textures.Count;
                 if (remainingTextures <= 0)
                 {
-                    Show($"You can't have more than {GlobalConstants.MAX_DRAWABLE_TEXTURES} textures per drawable!", "Error", CustomMessageBoxButtons.OKOnly, CustomMessageBoxIcon.Error);
+                    Show($"每个模型不能超过 {GlobalConstants.MAX_DRAWABLE_TEXTURES} 张贴图！", "错误", CustomMessageBoxButtons.OKOnly, CustomMessageBoxIcon.Error);
                     return;
                 }
 
@@ -953,7 +953,7 @@ namespace grzyClothTool.Controls
                         }
                         catch (Exception ex)
                         {
-                            LogHelper.Log($"Failed to copy texture to project assets: {ex.Message}. Using original path.", LogType.Warning);
+                            LogHelper.Log($"将贴图复制到项目资源失败：{ex.Message}。使用原始路径。", LogType.Warning);
                             texturePath = file;
                         }
                     }
@@ -973,11 +973,11 @@ namespace grzyClothTool.Controls
             }
             catch (Exception ex)
             {
-                LogHelper.Log($"Error: {ex.Message}", LogType.Error);
+                LogHelper.Log($"错误：{ex.Message}", LogType.Error);
                 
                 Show(
-                    $"An error occurred while processing dropped texture files:\n\n{ex.Message}",
-                    "Drag & Drop Error",
+                    $"处理拖入的贴图文件时出错：\n\n{ex.Message}",
+                    "拖放错误",
                     CustomMessageBoxButtons.OKOnly,
                     CustomMessageBoxIcon.Error);
             }
@@ -998,8 +998,8 @@ namespace grzyClothTool.Controls
             var wrongTextureName = OptimizeWindow.CheckTexturesHaveSameSize(SelectedTextures);
             if (wrongTextureName != null)
             {
-                Show($"Texture {wrongTextureName} does not have the same size as the others!", "Error", CustomMessageBoxButtons.OKCancel, CustomMessageBoxIcon.Error);
-                LogHelper.Log($"Texture {wrongTextureName} does not have the same size as the others!", LogType.Error);
+                Show($"贴图 {wrongTextureName} 与其他贴图尺寸不一致！", "错误", CustomMessageBoxButtons.OKCancel, CustomMessageBoxIcon.Error);
+                LogHelper.Log($"贴图 {wrongTextureName} 与其他贴图尺寸不一致！", LogType.Error);
                 return;
             }
 
@@ -1026,7 +1026,7 @@ namespace grzyClothTool.Controls
                     IsOptimizeNeededTooltip = texture.TxtDetails.IsOptimizeNeededTooltip
                 };
 
-                LogHelper.Log($"Texture optimization for {texture.DisplayName} has been undone", LogType.Info);
+                LogHelper.Log($"贴图 {texture.DisplayName} 的优化已撤销", LogType.Info);
             }
         }
 
@@ -1079,7 +1079,7 @@ namespace grzyClothTool.Controls
         {
             OpenFileDialog file = new()
             {
-                Title = $"Select drawable file to replace reserved",
+                Title = $"选择模型文件以替换保留槽位",
                 Filter = "Drawable file (*.ydd)|*.ydd"
             };
 
@@ -1115,7 +1115,7 @@ namespace grzyClothTool.Controls
 
             OpenFolderDialog folder = new()
             {
-                Title = $"Select the folder to export textures as {format.ToUpper()}",
+                Title = $"选择以 {format.ToUpper()} 格式导出贴图的文件夹",
                 Multiselect = false // Single folder selection
             };
 
@@ -1132,7 +1132,7 @@ namespace grzyClothTool.Controls
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"An error occurred during export: {ex.Message}", "Export Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show($"导出时出错：{ex.Message}", "导出错误", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
         }
@@ -1182,8 +1182,8 @@ namespace grzyClothTool.Controls
             }
             catch (Exception ex)
             {
-                LogHelper.Log($"Failed to replace texture: {ex.Message}", Views.LogType.Error);
-                Show($"Failed to replace texture: {ex.Message}", "Error", CustomMessageBoxButtons.OKOnly, CustomMessageBoxIcon.Error);
+                LogHelper.Log($"替换贴图失败：{ex.Message}", Views.LogType.Error);
+                Show($"替换贴图失败：{ex.Message}", "错误", CustomMessageBoxButtons.OKOnly, CustomMessageBoxIcon.Error);
             }
         }
 
@@ -1255,13 +1255,13 @@ namespace grzyClothTool.Controls
             // Missing embedded textures (no original data and no replacement) have nothing to export
             if (!embeddedTexture.HasOriginalTexture && !embeddedTexture.HasReplacement)
             {
-                Show("This embedded texture is missing, so there is no image data to export.", "Nothing to export", CustomMessageBoxButtons.OKOnly, CustomMessageBoxIcon.Warning);
+                Show("此内嵌贴图缺失，因此没有可导出的图像数据。", "无可导出内容", CustomMessageBoxButtons.OKOnly, CustomMessageBoxIcon.Warning);
                 return;
             }
 
             OpenFolderDialog folder = new()
             {
-                Title = $"Select the folder to export embedded texture as {format.ToUpperInvariant()}",
+                Title = $"选择以 {format.ToUpperInvariant()} 格式导出内嵌贴图的文件夹",
                 Multiselect = false
             };
 
@@ -1276,8 +1276,8 @@ namespace grzyClothTool.Controls
             }
             catch (Exception ex)
             {
-                LogHelper.Log($"Failed to export embedded texture: {ex.Message}", LogType.Error);
-                Show($"An error occurred during export: {ex.Message}", "Export Error", CustomMessageBoxButtons.OKOnly, CustomMessageBoxIcon.Error);
+                LogHelper.Log($"导出内嵌贴图失败：{ex.Message}", LogType.Error);
+                Show($"导出时出错：{ex.Message}", "导出错误", CustomMessageBoxButtons.OKOnly, CustomMessageBoxIcon.Error);
             }
         }
 
@@ -1325,7 +1325,7 @@ namespace grzyClothTool.Controls
                 };
             }
 
-            LogHelper.Log($"Embedded texture optimization for {embeddedTexture.Details.Name} has been undone", LogType.Info);
+            LogHelper.Log($"内嵌贴图 {embeddedTexture.Details.Name} 的优化已撤销", LogType.Info);
         }
 
         private void RenameEmbeddedTexture_Click(object sender, RoutedEventArgs e)
@@ -1337,7 +1337,7 @@ namespace grzyClothTool.Controls
                 if (embeddedTexture?.HasOriginalTexture != true)
                     return;
 
-                var (result, textBoxValue) = Show("Rename Embedded Texture", "Enter new name:", CustomMessageBoxButtons.OKCancel, CustomMessageBoxIcon.None, true);
+                var (result, textBoxValue) = Show("重命名内嵌贴图", "输入新名称：", CustomMessageBoxButtons.OKCancel, CustomMessageBoxIcon.None, true);
                 if (result == CustomMessageBoxResult.OK)
                 {
                     embeddedTexture.RenameTexture(textBoxValue);
@@ -1351,7 +1351,7 @@ namespace grzyClothTool.Controls
                 return;
 
             var texture = embeddedTextureEntry.Value.Value;
-            var (res, txtValue) = Show("Rename Embedded Texture", "Enter new name:", CustomMessageBoxButtons.OKCancel, CustomMessageBoxIcon.None, true);
+            var (res, txtValue) = Show("重命名内嵌贴图", "输入新名称：", CustomMessageBoxButtons.OKCancel, CustomMessageBoxIcon.None, true);
             if (res == CustomMessageBoxResult.OK)
             {
                 texture.RenameTexture(txtValue);
@@ -1389,7 +1389,7 @@ namespace grzyClothTool.Controls
             
             OpenFileDialog file = new()
             {
-                Title = $"Select texture file to replace embedded {textureType}",
+                Title = $"选择贴图文件以替换内嵌 {textureType}",
                 Filter = "Image files (*.jpg;*.png;*.dds)|*.jpg;*.png;*.dds"
             };
 
@@ -1402,12 +1402,12 @@ namespace grzyClothTool.Controls
                     embeddedTexture.SetReplacementTexture(newTextureData);
 
                     SaveHelper.SetUnsavedChanges(true);
-                    LogHelper.Log($"Embedded {textureType} texture replaced (optimization cleared)", LogType.Info);
+                    LogHelper.Log($"内嵌{textureType}贴图已替换（优化已清除）", LogType.Info);
                 }
                 catch (Exception ex)
                 {
-                    LogHelper.Log($"Failed to replace embedded texture: {ex.Message}", LogType.Error);
-                    CustomMessageBox.Show($"Failed to replace embedded texture: {ex.Message}", "Error", CustomMessageBoxButtons.OKOnly, CustomMessageBoxIcon.Error);
+                    LogHelper.Log($"替换内嵌贴图失败：{ex.Message}", LogType.Error);
+                    CustomMessageBox.Show($"替换内嵌贴图失败：{ex.Message}", "错误", CustomMessageBoxButtons.OKOnly, CustomMessageBoxIcon.Error);
                 }
             }
         }

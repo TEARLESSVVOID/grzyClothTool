@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:icons="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF"
         mc:Ignorable="d"
-        Title="Welcome to grzyClothTool - First Time Setup"
+        Title="欢迎使用 grzyClothTool - 首次设置"
         Height="350" Width="600"
         WindowStartupLocation="CenterScreen"
         ResizeMode="NoResize"
@@ -20,12 +20,12 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0" Margin="0,0,0,20">
-            <TextBlock Text="Welcome to grzyClothTool!"
+            <TextBlock Text="欢迎使用 grzyClothTool！"
                        FontSize="24"
                        FontWeight="Bold"
                        Foreground="{DynamicResource Brush950}"
                        HorizontalAlignment="Center"/>
-            <TextBlock Text="First Time Setup"
+            <TextBlock Text="首次设置"
                        FontSize="16"
                        Foreground="{DynamicResource Brush700}"
                        HorizontalAlignment="Center"
@@ -33,7 +33,7 @@
         </StackPanel>
 
         <StackPanel Grid.Row="1" Margin="0,0,0,20">
-            <TextBlock Text="Select Main Projects Folder"
+            <TextBlock Text="选择主项目文件夹"
                        FontSize="14"
                        FontWeight="SemiBold"
                        Foreground="{DynamicResource Brush950}"
@@ -43,13 +43,13 @@
                        FontSize="12"
                        Foreground="{DynamicResource Brush700}"
                        Margin="0,0,0,5">
-                <Run Text="Choose a MAIN folder where ALL self-contained projects will be stored."/>
+                <Run Text="选择一个主文件夹，所有自包含项目都将存储在其中。"/>
                 <LineBreak/>
-                <Run Text="Example: " FontWeight="SemiBold"/>
-                <Run Text="C:\grzyClothTool Projects"/>
+                <Run Text="例如: " FontWeight="SemiBold"/>
+                <Run Text="C:\grzyClothTool 项目"/>
             </TextBlock>
             
-            <TextBlock Text="(Do NOT select a specific project folder - select the parent folder that will contain multiple projects)"
+            <TextBlock Text="（不要选择具体的项目文件夹 - 请选择包含多个项目的父文件夹）"
                        TextWrapping="Wrap"
                        FontSize="11"
                        FontStyle="Italic"
@@ -75,7 +75,7 @@
 
                 <Button x:Name="BrowseButton"
                         Grid.Column="1"
-                        Content="Browse..."
+                        Content="浏览..."
                         Click="BrowseButton_Click"
                         Padding="15,10"
                         Margin="10,0,0,0"
@@ -103,7 +103,7 @@
                 CornerRadius="5"
                 Margin="0,0,0,20">
             <StackPanel>
-                <TextBlock Text="[i] Important Information"
+                <TextBlock Text="[i] 重要信息"
                            FontSize="13"
                            FontWeight="SemiBold"
                            Foreground="{DynamicResource Brush950}"
@@ -113,9 +113,9 @@
                            FontSize="11"
                            Foreground="{DynamicResource Brush700}"
                            LineHeight="18">
-                    <Run Text="* This setting is stored in your user profile and will persist across application updates."/>
+                    <Run Text="* 此设置存储在你的用户配置中，将在应用程序更新后保留。"/>
                     <LineBreak/>
-                    <Run Text="* You can change this folder later in the Settings menu."/>
+                    <Run Text="* 你可以稍后在设置菜单中更改此文件夹。"/>
                 </TextBlock>
             </StackPanel>
         </Border>
@@ -124,7 +124,7 @@
                     Orientation="Horizontal" 
                     HorizontalAlignment="Right">
             <Button x:Name="ContinueButton"
-                    Content="Continue"
+                    Content="继续"
                     Click="ContinueButton_Click"
                     Padding="30,10"
                     Background="{DynamicResource Brush950}"

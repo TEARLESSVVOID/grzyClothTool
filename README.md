@@ -1,49 +1,49 @@
-# grzyClothTool (WIP)
+# grzyClothTool（开发中）
 
-**_Please be aware that this tool is still in a "WORK IN PROGRESS" state. It is likely that you will encounter bugs, missing features or functionality issues._**
+**_请注意，此工具仍处于"开发中"状态。您很可能会遇到错误、缺少的功能或功能性问题。_**
 
 <p align="center">
   <img src="https://github.com/grzybeek/grzyClothTool/assets/40837847/30c72912-8828-4fa8-a84f-6f27a1f8eb5f">
 </p>
 
-**grzyClothTool** is a free tool to easily create and manage your GTA5 addon clothing packs.
-Now you can do _almost_ everything you could do before with _other available tools_, but now without spending any money!
+**grzyClothTool** 是一款免费工具，用于轻松创建和管理您的 GTA5 附加服装包。
+现在，您几乎可以完成以前使用 _其他可用工具_ 才能完成的所有操作，而且无需花费任何金钱！
 
 ##
 
-# Why choose grzyClothTool?
+# 为什么选择 grzyClothTool？
 
-- Exclusive features
-  - Easily preview your textures
-  - Easily preview ALL ped props
-  - You can preview multiple drawables at once
-  - See how much your hair will shrink under hair in 3D Previewer
-  - Check how much your heels require height in 3D Previewer
-  - You don't have to worry about 128 items limit in one addon, it automatically splits to multiple addons for you!
-- Open Source
-  - You don't need to be scared about running some weird obfuscated .exe files on your computer, that no one knows what they are doing in the background 😆
-  - It is free to use and will always be
+- 独有功能
+  - 轻松预览您的贴图
+  - 轻松预览所有 NPC 道具
+  - 可以同时预览多个模型
+  - 在 3D 预览器中查看您的头发在头发下会缩小多少
+  - 在 3D 预览器中查看您的高跟鞋需要多高的高度
+  - 无需担心一个附加包中 128 个物品的上限，它会自动为您拆分为多个附加包！
+- 开源
+  - 您无需担心在电脑上运行一些来历不明的混淆 .exe 文件，没有人知道它们在后台做什么 😆
+  - 免费使用，并且将永远免费
 
-# Mentions
+# 鸣谢
 
-- **[dexyfex](https://github.com/dexyfex/CodeWalker)** - 3D Previewer wouldn't be possible without him and CodeWalker! [Support dexyfex on patreon](https://www.patreon.com/dexyfex)
-- [JagodaMods](https://discord.gg/jagoda) - A lot of motivation and ideas 💖
-- [ook](https://github.com/ook3d) - Fixes and contribution
+- **[dexyfex](https://github.com/dexyfex/CodeWalker)** - 没有他和 CodeWalker，3D 预览器就不可能实现！[在 patreon 上支持 dexyfex](https://www.patreon.com/dexyfex)
+- [JagodaMods](https://discord.gg/jagoda) - 大量的动力和灵感 💖
+- [ook](https://github.com/ook3d) - 修复和贡献
 
-# Want to say thanks?
+# 想说声谢谢？
 
-- Click the **⭐ Star ⭐** button
-- Spread information about this tool everywhere!
+- 点击 **⭐ 星标 ⭐** 按钮
+- 把这个工具分享给所有人！
 
-# Donate
+# 捐赠
 
-- If you find this tool useful in your daily modding, please consider donating to support the development through [Sponsor](https://github.com/grzybeek/grzyClothTool?sponsor) button at the top of this page, so that I can continue to keep working on it.
+- 如果您觉得这个工具在日常制作中很有用，请考虑通过本页顶部的 [Sponsor](https://github.com/grzybeek/grzyClothTool?sponsor) 按钮捐赠以支持开发，这样我就可以继续维护它。
 
-# Need support?
+# 需要支持？
 
-- Join [Discord](https://discord.gg/HCQutNhxWt), but because tool is still WIP, currently support is only for people that are supporting me on [ko-fi](https://ko-fi.com/grzybeek)
+- 加入 [Discord](https://discord.gg/HCQutNhxWt)，但由于工具仍处于开发中阶段，目前仅向在 [ko-fi](https://ko-fi.com/grzybeek) 上支持我的人提供支持
 
-# Screenshots
+# 截图
 
 ![image](https://github.com/grzybeek/grzyClothTool/assets/40837847/5f568406-84cf-4050-aa4f-9dbd94066fca)
 ![image](https://github.com/grzybeek/grzyClothTool/assets/40837847/773b83ae-3609-4dbb-8cd2-c82ff67a00eb)

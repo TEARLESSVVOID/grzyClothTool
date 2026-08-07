@@ -1,4 +1,4 @@
-﻿namespace CodeWalker.Utils
+namespace CodeWalker.Utils
 {
     partial class SelectFolderForm
     {
@@ -45,7 +45,7 @@
             this.OkButton.Name = "OkButton";
             this.OkButton.Size = new System.Drawing.Size(75, 23);
             this.OkButton.TabIndex = 64;
-            this.OkButton.Text = "Ok";
+            this.OkButton.Text = "确定";
             this.OkButton.UseVisualStyleBackColor = true;
             this.OkButton.Click += new System.EventHandler(this.OkButton_Click);
             // 
@@ -56,7 +56,7 @@
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(157, 13);
             this.label1.TabIndex = 63;
-            this.label1.Text = "Please select your GTAV folder:";
+            this.label1.Text = "请选择您的 GTAV 文件夹：";
             // 
             // FolderBrowseButton
             // 
@@ -87,7 +87,7 @@
             this.CancelButt.Name = "CancelButt";
             this.CancelButt.Size = new System.Drawing.Size(75, 23);
             this.CancelButt.TabIndex = 65;
-            this.CancelButt.Text = "Cancel";
+            this.CancelButt.Text = "取消";
             this.CancelButt.UseVisualStyleBackColor = true;
             this.CancelButt.Click += new System.EventHandler(this.CancelButton_Click);
             // 
@@ -98,7 +98,7 @@
             this.RememberFolderCheckbox.Name = "RememberFolderCheckbox";
             this.RememberFolderCheckbox.Size = new System.Drawing.Size(134, 17);
             this.RememberFolderCheckbox.TabIndex = 66;
-            this.RememberFolderCheckbox.Text = "Remember GTA Folder";
+            this.RememberFolderCheckbox.Text = "记住 GTA 文件夹";
             this.RememberFolderCheckbox.UseVisualStyleBackColor = true;
             this.RememberFolderCheckbox.CheckedChanged += new System.EventHandler(this.RememberFolderCheckbox_CheckedChanged);
             // 
@@ -120,7 +120,7 @@
             this.MaximizeBox = false;
             this.MinimumSize = new System.Drawing.Size(422, 152);
             this.Name = "SelectFolderForm";
-            this.Text = "Select GTAV folder - CodeWalker by dexyfex";
+            this.Text = "选择 GTAV 文件夹 - CodeWalker by dexyfex";
             this.Load += new System.EventHandler(this.SelectFolderForm_Load);
             this.ResumeLayout(false);
             this.PerformLayout();

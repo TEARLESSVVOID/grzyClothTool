@@ -41,7 +41,7 @@ public static class CWHelper
     public static string GetGTAFolderInvalidReason()
     {
         GTAFolder.ValidateGTAFolder(GTAFolder.CurrentGTAFolder, out var reason);
-        return $"{reason} (path: '{GTAFolder.CurrentGTAFolder}')";
+        return $"{reason}（路径：'{GTAFolder.CurrentGTAFolder}'）";
     }
 
     public static bool TryRecoverGTAFolder()
@@ -65,7 +65,7 @@ public static class CWHelper
         if (!File.Exists(path))
         {
             throw new FileNotFoundException(
-                $"YTD file not found: '{path}'. It may have been moved, renamed, or deleted.",
+                $"未找到 YTD 文件：'{path}'。它可能已被移动、重命名或删除。",
                 path);
         }
 
@@ -82,7 +82,7 @@ public static class CWHelper
         if (!File.Exists(texture.FullFilePath))
         {
             throw new FileNotFoundException(
-                $"Texture file not found: '{texture.FullFilePath}'. It may have been moved, renamed, or deleted.",
+                $"未找到贴图文件：'{texture.FullFilePath}'。它可能已被移动、重命名或删除。",
                 texture.FullFilePath);
         }
 
@@ -90,7 +90,7 @@ public static class CWHelper
         {
             ".ytd" => File.ReadAllBytes(texture.FullFilePath), // Read existing YTD file directly
             ".png" or ".jpg" or ".dds" => ImgHelper.GetDDSBytes(texture), // Create DDS texture
-            _ => throw new NotSupportedException($"Unsupported file extension: {texture.Extension}"),
+            _ => throw new NotSupportedException($"不支持的文件扩展名：{texture.Extension}"),
         };
 
         RpfFileEntry rpf = RpfFile.CreateResourceFileEntry(ref data, 0);

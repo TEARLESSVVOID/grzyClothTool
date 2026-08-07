@@ -24,7 +24,7 @@ namespace grzyClothTool
     /// </summary>
     public partial class MainWindow : Window
     {
-        public static string AppVersion => "Version: " + UpdateHelper.GetCurrentVersion();
+        public static string AppVersion => "版本: " + UpdateHelper.GetCurrentVersion();
         private static MainWindow _instance;
         public static MainWindow Instance => _instance;
         private static NavigationHelper _navigationHelper;
@@ -77,10 +77,10 @@ namespace grzyClothTool
             Dispatcher.BeginInvoke((Action)(async () =>
             {
 #if !DEBUG
-                App.splashScreen.AddMessage("Checking for updates...");
+                App.splashScreen.AddMessage("正在检查更新...");
                 await UpdateHelper.CheckForUpdates();
 #endif
-                App.splashScreen.AddMessage("Starting app");
+                App.splashScreen.AddMessage("正在启动应用");
 
                 while (App.splashScreen.MessageQueueCount > 0)
                 {
@@ -97,7 +97,7 @@ namespace grzyClothTool
                     }
                     catch (Exception ex)
                     {
-                        ErrorLogHelper.LogError("Error during 3D preview initialization in MainWindow", ex);
+                        ErrorLogHelper.LogError("MainWindow 中 3D 预览初始化出错", ex);
                     }
                 });
             }));
@@ -168,7 +168,7 @@ namespace grzyClothTool
                     
                     if (!string.IsNullOrEmpty(PersistentSettingsHelper.Instance.MainProjectsFolder))
                     {
-                        LogHelper.Log($"Main projects folder set to: {PersistentSettingsHelper.Instance.MainProjectsFolder}", LogType.Info);
+                        LogHelper.Log($"主项目文件夹已设置为：{PersistentSettingsHelper.Instance.MainProjectsFolder}", LogType.Info);
                     }
                 }
             }
@@ -244,7 +244,7 @@ namespace grzyClothTool
         {
             if (!SaveHelper.HasUnsavedChanges)
             {
-                LogHelper.Log("No changes to save", LogType.Info);
+                LogHelper.Log("没有需要保存的更改", LogType.Info);
                 return;
             }
 
@@ -273,7 +273,7 @@ namespace grzyClothTool
 
             _navigationHelper.Navigate("Home");
 
-            LogHelper.Log("Cleared data, moved to home screen", LogType.Info);
+            LogHelper.Log("已清空数据，返回主页", LogType.Info);
         }
 
         public void OpenAddon_Click(object sender, RoutedEventArgs e)
@@ -295,7 +295,7 @@ namespace grzyClothTool
 
             OpenFileDialog metaFiles = new()
             {
-                Title = "Select .meta file(s)",
+                Title = "选择 .meta 文件",
                 Multiselect = true,
                 Filter = "Meta files (*.meta)|*.meta"
             };
@@ -320,7 +320,7 @@ namespace grzyClothTool
                     if ((firstLine == null || !firstLine.Contains("ShopPedApparel")) &&
                         (secondLine == null || !secondLine.Contains("ShopPedApparel")))
                     {
-                        LogHelper.Log($"Skipped file {dir} as it is probably not a correct .meta file");
+                        LogHelper.Log($"已跳过文件 {dir}，它可能不是正确的 .meta 文件");
                         continue;
                     }
                 }
@@ -373,7 +373,7 @@ namespace grzyClothTool
 
             if (validMetaFiles.Count == 0)
             {
-                Controls.CustomMessageBox.Show("No valid .meta files were selected.", "Error", Controls.CustomMessageBox.CustomMessageBoxButtons.OKOnly, Controls.CustomMessageBox.CustomMessageBoxIcon.Error);
+                Controls.CustomMessageBox.Show("未选择有效的 .meta 文件。", "错误", Controls.CustomMessageBox.CustomMessageBoxButtons.OKOnly, Controls.CustomMessageBox.CustomMessageBoxIcon.Error);
                 return false;
             }
 
@@ -399,9 +399,9 @@ namespace grzyClothTool
             if (totalDrawableCount == 0)
             {
                 Controls.CustomMessageBox.Show(
-                    "No drawable files (.ydd) were found for the selected .meta file(s).\n\n" +
-                    "Please make sure the .ydd files are in the same directory or subdirectories as the .meta file.",
-                    "No Drawables Found", 
+                    "未找到所选 .meta 文件对应的模型文件（.ydd）。\n\n" +
+                    "请确保 .ydd 文件与 .meta 文件位于同一目录或其子目录中。",
+                    "未找到模型", 
                     Controls.CustomMessageBox.CustomMessageBoxButtons.OKOnly, 
                     Controls.CustomMessageBox.CustomMessageBoxIcon.Warning);
                 return false;
@@ -413,7 +413,7 @@ namespace grzyClothTool
                 return false;
             }
 
-            ProgressHelper.Start("Started loading addon");
+            ProgressHelper.Start("开始加载附加包");
 
             try
             {
@@ -428,15 +428,15 @@ namespace grzyClothTool
 
                 AddonManager.ProjectName = dialog.ProjectName;
 
-                var projectType = dialog.IsSelfContained ? "Self-contained" : "External";
-                ProgressHelper.Stop($"{projectType} addon loaded in {{0}}", true);
+                var projectType = dialog.IsSelfContained ? "自包含" : "外部引用";
+                ProgressHelper.Stop($"{projectType}附加包加载完成（耗时 {{0}}）", true);
                 SaveHelper.SetUnsavedChanges(true);
                 return true;
             }
             catch (Exception ex)
             {
-                LogHelper.Log($"Failed to load addon: {ex.Message}", Views.LogType.Error);
-                ProgressHelper.Stop("Failed to load addon", false);
+                LogHelper.Log($"加载附加包失败：{ex.Message}", Views.LogType.Error);
+                ProgressHelper.Stop("加载附加包失败", false);
                 return false;
             }
         }
@@ -445,14 +445,14 @@ namespace grzyClothTool
         {
             OpenFileDialog metaFiles = new()
             {
-                Title = "Select .meta file(s) to add",
+                Title = "选择要添加的 .meta 文件",
                 Multiselect = true,
                 Filter = "Meta files (*.meta)|*.meta"
             };
 
             if (metaFiles.ShowDialog() == true)
             {
-                ProgressHelper.Start("Started adding addon");
+                ProgressHelper.Start("开始添加附加包");
 
                 try
                 {
@@ -468,7 +468,7 @@ namespace grzyClothTool
                             if ((firstLine == null || !firstLine.Contains("ShopPedApparel")) &&
                                 (secondLine == null || !secondLine.Contains("ShopPedApparel")))
                             {
-                                LogHelper.Log($"Skipped file {dir} as it is probably not a correct .meta file");
+                                LogHelper.Log($"已跳过文件 {dir}，它可能不是正确的 .meta 文件");
                                 continue;
                             }
                         }
@@ -476,13 +476,13 @@ namespace grzyClothTool
                         await AddonManager.LoadAddon(dir, shouldSetProjectName);
                     }
 
-                    ProgressHelper.Stop("Addon added in {0}", true);
+                    ProgressHelper.Stop("附加包添加完成（耗时 {0}）", true);
                     SaveHelper.SetUnsavedChanges(true);
                 }
                 catch (Exception ex)
                 {
-                    LogHelper.Log($"Failed to add addon: {ex.Message}", Views.LogType.Error);
-                    ProgressHelper.Stop("Failed to add addon", false);
+                    LogHelper.Log($"添加附加包失败：{ex.Message}", Views.LogType.Error);
+                    ProgressHelper.Stop("添加附加包失败", false);
                 }
             }
         }
@@ -498,13 +498,13 @@ namespace grzyClothTool
             // open file dialog to select project file
             OpenFileDialog openFileDialog = new()
             {
-                Title = "Import project",
+                Title = "导入项目",
                 Filter = "grzyClothTool project (*.gctproject)|*.gctproject"
             };
 
             if (openFileDialog.ShowDialog() == true)
             {
-                ProgressHelper.Start($"Started importing {openFileDialog.SafeFileName}");
+                ProgressHelper.Start($"正在导入 {openFileDialog.SafeFileName}");
 
                 try
                 {
@@ -538,8 +538,8 @@ namespace grzyClothTool
 
                     if (metaFiles.Count == 0)
                     {
-                        LogHelper.Log("No meta files found in project file, this shouldn't happen, please report it to developer on discord");
-                        ProgressHelper.Stop("Project import failed", false);
+                        LogHelper.Log("项目文件中未找到 .meta 文件，这不应发生，请在 Discord 上向开发者报告");
+                        ProgressHelper.Stop("项目导入失败", false);
                         return false;
                     }
 
@@ -548,14 +548,14 @@ namespace grzyClothTool
                         await AddonManager.LoadAddon(metaFile);
                     }
 
-                    ProgressHelper.Stop("Project imported in {0}", true);
+                    ProgressHelper.Stop("项目导入完成（耗时 {0}）", true);
                     SaveHelper.SetUnsavedChanges(true);
                     return true;
                 }
                 catch (Exception ex)
                 {
-                    LogHelper.Log($"Failed to import project: {ex.Message}", Views.LogType.Error);
-                    ProgressHelper.Stop("Failed to import project", false);
+                    LogHelper.Log($"导入项目失败：{ex.Message}", Views.LogType.Error);
+                    ProgressHelper.Stop("导入项目失败", false);
                     return false;
                 }
             }
@@ -571,14 +571,14 @@ namespace grzyClothTool
             var savedProjectName = string.IsNullOrWhiteSpace(AddonManager.ProjectName) ? "project" : AddonManager.ProjectName;
             SaveFileDialog saveFileDialog = new()
             {
-                Title = "Export project",
+                Title = "导出项目",
                 Filter = "grzyClothTool project (*.gctproject)|*.gctproject",
                 FileName = $"{savedProjectName}.gctproject"
             };
 
             if (saveFileDialog.ShowDialog() == true)
             {
-                ProgressHelper.Start("Started exporting project");
+                ProgressHelper.Start("开始导出项目");
 
                 try
                 {
@@ -605,12 +605,12 @@ namespace grzyClothTool
                     await Task.Run(() => ZipFile.CreateFromDirectory(buildPath, zipPath, CompressionLevel.Fastest, false));
                     await ObfuscationHelper.XORFile(zipPath, selectedPath);
 
-                    ProgressHelper.Stop("Project exported in {0}", true);
+                    ProgressHelper.Stop("项目导出完成（耗时 {0}）", true);
                 }
                 catch (Exception ex)
                 {
-                    LogHelper.Log($"Failed to export project: {ex.Message}", Views.LogType.Error);
-                    ProgressHelper.Stop("Failed to export project", false);
+                    LogHelper.Log($"导出项目失败：{ex.Message}", Views.LogType.Error);
+                    ProgressHelper.Stop("导出项目失败", false);
                 }
             }
         }

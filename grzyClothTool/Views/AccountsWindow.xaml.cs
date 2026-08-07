@@ -14,7 +14,7 @@ namespace grzyClothTool.Views
     {
         public event PropertyChangedEventHandler PropertyChanged;
 
-        public string IsLoggedInText => IsPatreonLoggedIn ? "Yes" : "No";
+        public string IsLoggedInText => IsPatreonLoggedIn ? "是" : "否";
 
         private bool _isPatreonLoggedIn;
         public bool IsPatreonLoggedIn
@@ -114,7 +114,7 @@ namespace grzyClothTool.Views
                     PatreonUsername = App.patreonAuthPlugin?.Username;
                     PatreonImg = App.patreonAuthPlugin?.ImageUrl;
 
-                    PatreonStatus = App.patreonAuthPlugin?.Status == null ? "NOT ACTIVE" : "ACTIVE";
+                    PatreonStatus = App.patreonAuthPlugin?.Status == null ? "未激活" : "已激活";
                     PatreonLastChargeDate = (App.patreonAuthPlugin?.LastChargeDate) ?? "-";
                     PatreonNextChargeDate = (App.patreonAuthPlugin?.NextChargeDate) ?? "-";
                 }
@@ -122,7 +122,7 @@ namespace grzyClothTool.Views
             catch
             {
                 Close();
-                throw new Exception("Error while initializing AccountsWindow, most likely missing files. Report it please");
+                throw new Exception("初始化 AccountsWindow 时出错，很可能是缺少文件。请报告此问题");
             }
         }
 
@@ -139,14 +139,14 @@ namespace grzyClothTool.Views
                     PatreonUsername = App.patreonAuthPlugin.Username;
                     PatreonImg = App.patreonAuthPlugin.ImageUrl;
 
-                    PatreonStatus = App.patreonAuthPlugin.Status == null ? "NOT ACTIVE" : "ACTIVE";
+                    PatreonStatus = App.patreonAuthPlugin.Status == null ? "未激活" : "已激活";
                     PatreonLastChargeDate = (App.patreonAuthPlugin.LastChargeDate) ?? "-";
                     PatreonNextChargeDate = (App.patreonAuthPlugin.NextChargeDate) ?? "-";
                 }
             }
             catch
             {
-                MessageBox.Show("Failed to login");
+                MessageBox.Show("登录失败");
             }
         }
 

@@ -181,12 +181,12 @@ namespace grzyClothTool.Controls
                     {
                         drawable.Group = null;
                     }
-                    Helpers.LogHelper.Log($"Cleared group from {selectedDrawables.Count} drawable(s)", Views.LogType.Info);
+                    Helpers.LogHelper.Log($"已清除 {selectedDrawables.Count} 个模型的分组", Views.LogType.Info);
                 }
                 else if (MainWindow.AddonManager.SelectedAddon.SelectedDrawable != null)
                 {
                     MainWindow.AddonManager.SelectedAddon.SelectedDrawable.Group = null;
-                    Helpers.LogHelper.Log($"Cleared group from drawable '{MainWindow.AddonManager.SelectedAddon.SelectedDrawable.Name}'", Views.LogType.Info);
+                    Helpers.LogHelper.Log($"已清除模型'{MainWindow.AddonManager.SelectedAddon.SelectedDrawable.Name}'的分组", Views.LogType.Info);
                 }
                 
                 Helpers.SaveHelper.SetUnsavedChanges(true);

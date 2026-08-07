@@ -54,7 +54,7 @@ namespace CodeWalker.Utils
         {
             if(!GTAFolder.ValidateGTAFolder(SelectedFolder, out string failReason))
             {
-                MessageBox.Show("The selected folder could not be used:\n\n" + failReason, "Invalid GTA Folder", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("无法使用所选文件夹：\n\n" + failReason, "无效的 GTA 文件夹", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 

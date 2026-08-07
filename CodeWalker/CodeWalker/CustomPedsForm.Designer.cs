@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace CodeWalker
 {
@@ -223,7 +223,7 @@ namespace CodeWalker
             this.StatusLabel.Name = "StatusLabel";
             this.StatusLabel.Size = new System.Drawing.Size(878, 17);
             this.StatusLabel.Spring = true;
-            this.StatusLabel.Text = "Initialising";
+            this.StatusLabel.Text = "正在初始化";
             this.StatusLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // MousedLabel
@@ -238,7 +238,7 @@ namespace CodeWalker
             this.StatsLabel.BackColor = System.Drawing.SystemColors.Control;
             this.StatsLabel.Name = "StatsLabel";
             this.StatsLabel.Size = new System.Drawing.Size(75, 17);
-            this.StatsLabel.Text = "0 geometries";
+            this.StatsLabel.Text = "0 个几何体";
             // 
             // StatsUpdateTimer
             // 
@@ -302,7 +302,7 @@ namespace CodeWalker
             this.ToolsPedTabPage.Name = "ToolsPedTabPage";
             this.ToolsPedTabPage.Size = new System.Drawing.Size(239, 607);
             this.ToolsPedTabPage.TabIndex = 4;
-            this.ToolsPedTabPage.Text = "Ped";
+            this.ToolsPedTabPage.Text = "人物";
             this.ToolsPedTabPage.UseVisualStyleBackColor = true;
             // 
             // button1
@@ -322,7 +322,7 @@ namespace CodeWalker
             this.label13.Name = "label13";
             this.label13.Size = new System.Drawing.Size(45, 13);
             this.label13.TabIndex = 58;
-            this.label13.Text = "Custom:";
+            this.label13.Text = "自定义：";
             // 
             // CustomAnimComboBox
             // 
@@ -365,7 +365,7 @@ namespace CodeWalker
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(81, 13);
             this.label12.TabIndex = 54;
-            this.label12.Text = "Polygon count: ";
+            this.label12.Text = "多边形数量：";
             // 
             // label9
             // 
@@ -375,7 +375,7 @@ namespace CodeWalker
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(70, 13);
             this.label9.TabIndex = 53;
-            this.label9.Text = "Vertex count:";
+            this.label9.Text = "顶点数量：";
             // 
             // label8
             // 
@@ -386,7 +386,7 @@ namespace CodeWalker
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(162, 20);
             this.label8.TabIndex = 52;
-            this.label8.Text = "Selected drawable:";
+            this.label8.Text = "选中的模型：";
             this.label8.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // PlaybackSpeedTrackBar
@@ -420,7 +420,7 @@ namespace CodeWalker
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(86, 13);
             this.label2.TabIndex = 49;
-            this.label2.Text = "Playback speed:";
+            this.label2.Text = "播放速度：";
             // 
             // EnableAnimationCheckBox
             // 
@@ -429,7 +429,7 @@ namespace CodeWalker
             this.EnableAnimationCheckBox.Name = "EnableAnimationCheckBox";
             this.EnableAnimationCheckBox.Size = new System.Drawing.Size(107, 17);
             this.EnableAnimationCheckBox.TabIndex = 47;
-            this.EnableAnimationCheckBox.Text = "Enable animation";
+            this.EnableAnimationCheckBox.Text = "启用动画";
             this.EnableAnimationCheckBox.UseVisualStyleBackColor = true;
             this.EnableAnimationCheckBox.CheckedChanged += new System.EventHandler(this.EnableAnimationCheckBox_CheckedChanged);
             // 
@@ -440,7 +440,7 @@ namespace CodeWalker
             this.EnableRootMotionCheckBox.Name = "EnableRootMotionCheckBox";
             this.EnableRootMotionCheckBox.Size = new System.Drawing.Size(114, 17);
             this.EnableRootMotionCheckBox.TabIndex = 32;
-            this.EnableRootMotionCheckBox.Text = "Enable root motion";
+            this.EnableRootMotionCheckBox.Text = "启用根运动";
             this.EnableRootMotionCheckBox.UseVisualStyleBackColor = true;
             this.EnableRootMotionCheckBox.CheckedChanged += new System.EventHandler(this.EnableRootMotionCheckBox_CheckedChanged);
             // 
@@ -452,7 +452,7 @@ namespace CodeWalker
             this.label23.Name = "label23";
             this.label23.Size = new System.Drawing.Size(94, 20);
             this.label23.TabIndex = 31;
-            this.label23.Text = "Animation:";
+            this.label23.Text = "动画：";
             this.label23.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label22
@@ -462,7 +462,7 @@ namespace CodeWalker
             this.label22.Name = "label22";
             this.label22.Size = new System.Drawing.Size(27, 13);
             this.label22.TabIndex = 30;
-            this.label22.Text = "Clip:";
+            this.label22.Text = "片段：";
             // 
             // ClipComboBox
             // 
@@ -484,7 +484,7 @@ namespace CodeWalker
             this.label21.Name = "label21";
             this.label21.Size = new System.Drawing.Size(49, 13);
             this.label21.TabIndex = 28;
-            this.label21.Text = "Clip Dict:";
+            this.label21.Text = "片段字典：";
             // 
             // ClipDictComboBox
             // 
@@ -506,7 +506,7 @@ namespace CodeWalker
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(29, 13);
             this.label3.TabIndex = 1;
-            this.label3.Text = "Ped:";
+            this.label3.Text = "人物：";
             // 
             // PedNameComboBox
             // 
@@ -529,7 +529,7 @@ namespace CodeWalker
             this.ToolsModelsTabPage.Padding = new System.Windows.Forms.Padding(3);
             this.ToolsModelsTabPage.Size = new System.Drawing.Size(239, 607);
             this.ToolsModelsTabPage.TabIndex = 0;
-            this.ToolsModelsTabPage.Text = "Models";
+            this.ToolsModelsTabPage.Text = "模型";
             this.ToolsModelsTabPage.UseVisualStyleBackColor = true;
             // 
             // ToolsTexturesTabPage
@@ -541,7 +541,7 @@ namespace CodeWalker
             this.ToolsTexturesTabPage.Padding = new System.Windows.Forms.Padding(3);
             this.ToolsTexturesTabPage.Size = new System.Drawing.Size(239, 607);
             this.ToolsTexturesTabPage.TabIndex = 1;
-            this.ToolsTexturesTabPage.Text = "Textures";
+            this.ToolsTexturesTabPage.Text = "贴图";
             this.ToolsTexturesTabPage.UseVisualStyleBackColor = true;
             // 
             // groupBox1
@@ -555,7 +555,7 @@ namespace CodeWalker
             this.groupBox1.Size = new System.Drawing.Size(227, 141);
             this.groupBox1.TabIndex = 75;
             this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "Live texture preview";
+            this.groupBox1.Text = "实时贴图预览";
             // 
             // diffuseRadio
             // 
@@ -566,7 +566,7 @@ namespace CodeWalker
             this.diffuseRadio.Size = new System.Drawing.Size(58, 17);
             this.diffuseRadio.TabIndex = 71;
             this.diffuseRadio.TabStop = true;
-            this.diffuseRadio.Text = "Diffuse";
+            this.diffuseRadio.Text = "漫反射";
             this.diffuseRadio.UseVisualStyleBackColor = true;
             this.diffuseRadio.CheckedChanged += new System.EventHandler(this.liveTexture_CheckedChanged);
             // 
@@ -576,7 +576,7 @@ namespace CodeWalker
             this.liveTxtButton.Name = "liveTxtButton";
             this.liveTxtButton.Size = new System.Drawing.Size(94, 26);
             this.liveTxtButton.TabIndex = 69;
-            this.liveTxtButton.Text = "Enable";
+            this.liveTxtButton.Text = "启用";
             this.liveTxtButton.UseVisualStyleBackColor = true;
             this.liveTxtButton.Click += new System.EventHandler(this.LiveTexturePreview_Click);
             // 
@@ -587,7 +587,7 @@ namespace CodeWalker
             this.specularRadio.Name = "specularRadio";
             this.specularRadio.Size = new System.Drawing.Size(67, 17);
             this.specularRadio.TabIndex = 73;
-            this.specularRadio.Text = "Specular";
+            this.specularRadio.Text = "高光";
             this.specularRadio.UseVisualStyleBackColor = true;
             this.specularRadio.CheckedChanged += new System.EventHandler(this.liveTexture_CheckedChanged);
             // 
@@ -598,7 +598,7 @@ namespace CodeWalker
             this.normalRadio.Name = "normalRadio";
             this.normalRadio.Size = new System.Drawing.Size(58, 17);
             this.normalRadio.TabIndex = 72;
-            this.normalRadio.Text = "Normal";
+            this.normalRadio.Text = "法线";
             this.normalRadio.UseVisualStyleBackColor = true;
             this.normalRadio.CheckedChanged += new System.EventHandler(this.liveTexture_CheckedChanged);
             // 
@@ -646,7 +646,7 @@ namespace CodeWalker
             this.ToolsOptionsTabPage.Name = "ToolsOptionsTabPage";
             this.ToolsOptionsTabPage.Size = new System.Drawing.Size(239, 607);
             this.ToolsOptionsTabPage.TabIndex = 3;
-            this.ToolsOptionsTabPage.Text = "Options";
+            this.ToolsOptionsTabPage.Text = "选项";
             this.ToolsOptionsTabPage.UseVisualStyleBackColor = true;
             // 
             // OnlySelectedCheckBox
@@ -656,7 +656,7 @@ namespace CodeWalker
             this.OnlySelectedCheckBox.Name = "OnlySelectedCheckBox";
             this.OnlySelectedCheckBox.Size = new System.Drawing.Size(140, 17);
             this.OnlySelectedCheckBox.TabIndex = 68;
-            this.OnlySelectedCheckBox.Text = "Only Selected Drawable";
+            this.OnlySelectedCheckBox.Text = "仅选中的模型";
             this.OnlySelectedCheckBox.UseVisualStyleBackColor = true;
             this.OnlySelectedCheckBox.CheckedChanged += new System.EventHandler(this.OnlySelectedCheckBox_CheckedChanged);
             // 
@@ -667,7 +667,7 @@ namespace CodeWalker
             this.AutoRotatePedCheckBox.Name = "AutoRotatePedCheckBox";
             this.AutoRotatePedCheckBox.Size = new System.Drawing.Size(100, 17);
             this.AutoRotatePedCheckBox.TabIndex = 67;
-            this.AutoRotatePedCheckBox.Text = "Auto rotate Ped";
+            this.AutoRotatePedCheckBox.Text = "自动旋转人物";
             this.AutoRotatePedCheckBox.UseVisualStyleBackColor = true;
             this.AutoRotatePedCheckBox.CheckedChanged += new System.EventHandler(this.AutoRotatePedCheckBox_CheckedChanged);
             // 
@@ -699,7 +699,7 @@ namespace CodeWalker
             this.floorCheckbox.Name = "floorCheckbox";
             this.floorCheckbox.Size = new System.Drawing.Size(82, 17);
             this.floorCheckbox.TabIndex = 67;
-            this.floorCheckbox.Text = "Enable floor";
+            this.floorCheckbox.Text = "启用地面";
             this.floorCheckbox.UseVisualStyleBackColor = true;
             this.floorCheckbox.CheckedChanged += new System.EventHandler(this.FloorCheckbox_CheckedChanged);
             // 
@@ -760,7 +760,7 @@ namespace CodeWalker
             this.WireframeCheckBox.Name = "WireframeCheckBox";
             this.WireframeCheckBox.Size = new System.Drawing.Size(74, 17);
             this.WireframeCheckBox.TabIndex = 60;
-            this.WireframeCheckBox.Text = "Wireframe";
+            this.WireframeCheckBox.Text = "线框";
             this.WireframeCheckBox.UseVisualStyleBackColor = true;
             this.WireframeCheckBox.CheckedChanged += new System.EventHandler(this.WireframeCheckBox_CheckedChanged);
             // 
@@ -771,7 +771,7 @@ namespace CodeWalker
             this.SkeletonsCheckBox.Name = "SkeletonsCheckBox";
             this.SkeletonsCheckBox.Size = new System.Drawing.Size(103, 17);
             this.SkeletonsCheckBox.TabIndex = 59;
-            this.SkeletonsCheckBox.Text = "Show Skeletons";
+            this.SkeletonsCheckBox.Text = "显示骨骼";
             this.SkeletonsCheckBox.UseVisualStyleBackColor = true;
             this.SkeletonsCheckBox.CheckedChanged += new System.EventHandler(this.SkeletonsCheckBox_CheckedChanged);
             // 
@@ -784,7 +784,7 @@ namespace CodeWalker
             this.ShadowsCheckBox.Name = "ShadowsCheckBox";
             this.ShadowsCheckBox.Size = new System.Drawing.Size(70, 17);
             this.ShadowsCheckBox.TabIndex = 58;
-            this.ShadowsCheckBox.Text = "Shadows";
+            this.ShadowsCheckBox.Text = "阴影";
             this.ShadowsCheckBox.UseVisualStyleBackColor = true;
             this.ShadowsCheckBox.CheckedChanged += new System.EventHandler(this.ShadowsCheckBox_CheckedChanged);
             // 
@@ -795,7 +795,7 @@ namespace CodeWalker
             this.HDRRenderingCheckBox.Name = "HDRRenderingCheckBox";
             this.HDRRenderingCheckBox.Size = new System.Drawing.Size(97, 17);
             this.HDRRenderingCheckBox.TabIndex = 57;
-            this.HDRRenderingCheckBox.Text = "HDR rendering";
+            this.HDRRenderingCheckBox.Text = "HDR 渲染";
             this.HDRRenderingCheckBox.UseVisualStyleBackColor = true;
             this.HDRRenderingCheckBox.CheckedChanged += new System.EventHandler(this.HDRRenderingCheckBox_CheckedChanged);
             // 
@@ -804,15 +804,15 @@ namespace CodeWalker
             this.RenderModeComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.RenderModeComboBox.FormattingEnabled = true;
             this.RenderModeComboBox.Items.AddRange(new object[] {
-            "Default",
-            "Single texture",
-            "Vertex normals",
-            "Vertex tangents",
-            "Vertex colour 1",
-            "Vertex colour 2",
-            "Texture coord 1",
-            "Texture coord 2",
-            "Texture coord 3"});
+            "默认",
+            "单贴图",
+            "顶点法线",
+            "顶点切线",
+            "顶点颜色 1",
+            "顶点颜色 2",
+            "贴图坐标 1",
+            "贴图坐标 2",
+            "贴图坐标 3"});
             this.RenderModeComboBox.Location = new System.Drawing.Point(83, 400);
             this.RenderModeComboBox.Name = "RenderModeComboBox";
             this.RenderModeComboBox.Size = new System.Drawing.Size(114, 21);
@@ -826,7 +826,7 @@ namespace CodeWalker
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(67, 13);
             this.label11.TabIndex = 53;
-            this.label11.Text = "Tex sampler:";
+            this.label11.Text = "贴图采样器：";
             // 
             // TextureSamplerComboBox
             // 
@@ -845,9 +845,9 @@ namespace CodeWalker
             this.TextureCoordsComboBox.Enabled = false;
             this.TextureCoordsComboBox.FormattingEnabled = true;
             this.TextureCoordsComboBox.Items.AddRange(new object[] {
-            "Texture coord 1",
-            "Texture coord 2",
-            "Texture coord 3"});
+            "贴图坐标 1",
+            "贴图坐标 2",
+            "贴图坐标 3"});
             this.TextureCoordsComboBox.Location = new System.Drawing.Point(83, 454);
             this.TextureCoordsComboBox.Name = "TextureCoordsComboBox";
             this.TextureCoordsComboBox.Size = new System.Drawing.Size(114, 21);
@@ -861,7 +861,7 @@ namespace CodeWalker
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(74, 13);
             this.label10.TabIndex = 51;
-            this.label10.Text = "Render mode:";
+            this.label10.Text = "渲染模式：";
             // 
             // label14
             // 
@@ -870,7 +870,7 @@ namespace CodeWalker
             this.label14.Name = "label14";
             this.label14.Size = new System.Drawing.Size(63, 13);
             this.label14.TabIndex = 55;
-            this.label14.Text = "Tex coords:";
+            this.label14.Text = "贴图坐标：";
             // 
             // TimeOfDayLabel
             // 
@@ -888,7 +888,7 @@ namespace CodeWalker
             this.label19.Name = "label19";
             this.label19.Size = new System.Drawing.Size(65, 13);
             this.label19.TabIndex = 48;
-            this.label19.Text = "Time of day:";
+            this.label19.Text = "时段：";
             // 
             // TimeOfDayTrackBar
             // 
@@ -912,7 +912,7 @@ namespace CodeWalker
             this.ControlLightDirCheckBox.Name = "ControlLightDirCheckBox";
             this.ControlLightDirCheckBox.Size = new System.Drawing.Size(124, 17);
             this.ControlLightDirCheckBox.TabIndex = 47;
-            this.ControlLightDirCheckBox.Text = "Control light direction";
+            this.ControlLightDirCheckBox.Text = "控制光照方向";
             this.ControlLightDirCheckBox.UseVisualStyleBackColor = true;
             this.ControlLightDirCheckBox.CheckedChanged += new System.EventHandler(this.ControlLightDirCheckBox_CheckedChanged);
             // 
@@ -922,7 +922,7 @@ namespace CodeWalker
             this.Save_defaultComp.Name = "Save_defaultComp";
             this.Save_defaultComp.Size = new System.Drawing.Size(94, 26);
             this.Save_defaultComp.TabIndex = 38;
-            this.Save_defaultComp.Text = "Save as default";
+            this.Save_defaultComp.Text = "保存为默认";
             this.Save_defaultComp.UseVisualStyleBackColor = true;
             this.Save_defaultComp.Click += new System.EventHandler(this.Save_defaultComp_Click);
             // 
@@ -934,7 +934,7 @@ namespace CodeWalker
             this.feet_label.Name = "feet_label";
             this.feet_label.Size = new System.Drawing.Size(42, 16);
             this.feet_label.TabIndex = 37;
-            this.feet_label.Text = "FEET";
+            this.feet_label.Text = "鞋";
             // 
             // feet_updown
             // 
@@ -954,7 +954,7 @@ namespace CodeWalker
             this.lowr_label.Name = "lowr_label";
             this.lowr_label.Size = new System.Drawing.Size(47, 16);
             this.lowr_label.TabIndex = 35;
-            this.lowr_label.Text = "LOWR";
+            this.lowr_label.Text = "下装";
             // 
             // lowr_updown
             // 
@@ -974,7 +974,7 @@ namespace CodeWalker
             this.uppr_label.Name = "uppr_label";
             this.uppr_label.Size = new System.Drawing.Size(45, 16);
             this.uppr_label.TabIndex = 33;
-            this.uppr_label.Text = "UPPR";
+            this.uppr_label.Text = "上装";
             // 
             // uppr_updown
             // 
@@ -994,7 +994,7 @@ namespace CodeWalker
             this.hair_label.Name = "hair_label";
             this.hair_label.Size = new System.Drawing.Size(39, 16);
             this.hair_label.TabIndex = 31;
-            this.hair_label.Text = "HAIR";
+            this.hair_label.Text = "头发";
             // 
             // hair_updown
             // 
@@ -1014,7 +1014,7 @@ namespace CodeWalker
             this.berd_label.Name = "berd_label";
             this.berd_label.Size = new System.Drawing.Size(45, 16);
             this.berd_label.TabIndex = 29;
-            this.berd_label.Text = "BERD";
+            this.berd_label.Text = "胡须";
             // 
             // berd_updown
             // 
@@ -1034,7 +1034,7 @@ namespace CodeWalker
             this.head_label.Name = "head_label";
             this.head_label.Size = new System.Drawing.Size(45, 16);
             this.head_label.TabIndex = 27;
-            this.head_label.Text = "HEAD";
+            this.head_label.Text = "头";
             // 
             // head_updown
             // 
@@ -1055,7 +1055,7 @@ namespace CodeWalker
             this.StatusBarCheckBox.Name = "StatusBarCheckBox";
             this.StatusBarCheckBox.Size = new System.Drawing.Size(74, 17);
             this.StatusBarCheckBox.TabIndex = 23;
-            this.StatusBarCheckBox.Text = "Status bar";
+            this.StatusBarCheckBox.Text = "状态栏";
             this.StatusBarCheckBox.UseVisualStyleBackColor = true;
             this.StatusBarCheckBox.CheckedChanged += new System.EventHandler(this.StatusBarCheckBox_CheckedChanged);
             // 
@@ -1066,7 +1066,7 @@ namespace CodeWalker
             this.ErrorConsoleCheckBox.Name = "ErrorConsoleCheckBox";
             this.ErrorConsoleCheckBox.Size = new System.Drawing.Size(88, 17);
             this.ErrorConsoleCheckBox.TabIndex = 24;
-            this.ErrorConsoleCheckBox.Text = "Error console";
+            this.ErrorConsoleCheckBox.Text = "错误控制台";
             this.ErrorConsoleCheckBox.UseVisualStyleBackColor = true;
             this.ErrorConsoleCheckBox.CheckedChanged += new System.EventHandler(this.ErrorConsoleCheckBox_CheckedChanged);
             // 
@@ -1087,7 +1087,7 @@ namespace CodeWalker
             this.ToolsCameraTabPage.Padding = new System.Windows.Forms.Padding(3);
             this.ToolsCameraTabPage.Size = new System.Drawing.Size(239, 607);
             this.ToolsCameraTabPage.TabIndex = 5;
-            this.ToolsCameraTabPage.Text = "Camera";
+            this.ToolsCameraTabPage.Text = "相机";
             this.ToolsCameraTabPage.UseVisualStyleBackColor = true;
             // 
             // CameraPresetsDataGridView
@@ -1129,7 +1129,7 @@ namespace CodeWalker
             // DataGridViewName
             // 
             this.DataGridViewName.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.DataGridViewName.HeaderText = "Name";
+            this.DataGridViewName.HeaderText = "名称";
             this.DataGridViewName.Name = "DataGridViewName";
             this.DataGridViewName.ReadOnly = true;
             this.DataGridViewName.Resizable = System.Windows.Forms.DataGridViewTriState.False;
@@ -1170,7 +1170,7 @@ namespace CodeWalker
             this.label102.Name = "label102";
             this.label102.Size = new System.Drawing.Size(52, 13);
             this.label102.TabIndex = 75;
-            this.label102.Text = "Distance:";
+            this.label102.Text = "距离：";
             // 
             // btn_addCameraPreset
             // 
@@ -1178,7 +1178,7 @@ namespace CodeWalker
             this.btn_addCameraPreset.Name = "btn_addCameraPreset";
             this.btn_addCameraPreset.Size = new System.Drawing.Size(94, 26);
             this.btn_addCameraPreset.TabIndex = 74;
-            this.btn_addCameraPreset.Text = "Add preset";
+            this.btn_addCameraPreset.Text = "添加预设";
             this.btn_addCameraPreset.UseVisualStyleBackColor = true;
             this.btn_addCameraPreset.Click += new System.EventHandler(this.btn_addCameraPreset_Click);
             // 
@@ -1189,7 +1189,7 @@ namespace CodeWalker
             this.label101.Name = "label101";
             this.label101.Size = new System.Drawing.Size(50, 13);
             this.label101.TabIndex = 73;
-            this.label101.Text = "Rotation:";
+            this.label101.Text = "旋转：";
             // 
             // CameraRotationTextBox
             // 
@@ -1207,7 +1207,7 @@ namespace CodeWalker
             this.label100.Name = "label100";
             this.label100.Size = new System.Drawing.Size(47, 13);
             this.label100.TabIndex = 71;
-            this.label100.Text = "Position:";
+            this.label100.Text = "位置：";
             // 
             // CameraPositionTextBox
             // 
@@ -1224,7 +1224,7 @@ namespace CodeWalker
             this.btn_restartCamera.Name = "btn_restartCamera";
             this.btn_restartCamera.Size = new System.Drawing.Size(94, 26);
             this.btn_restartCamera.TabIndex = 69;
-            this.btn_restartCamera.Text = "Reset Camera";
+            this.btn_restartCamera.Text = "重置相机";
             this.btn_restartCamera.UseVisualStyleBackColor = true;
             this.btn_restartCamera.Click += new System.EventHandler(this.RestartCamera_Click);
             // 

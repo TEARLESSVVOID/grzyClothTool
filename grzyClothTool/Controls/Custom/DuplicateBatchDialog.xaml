@@ -14,7 +14,7 @@
         SizeToContent="Height"
         WindowStartupLocation="CenterOwner"
         ResizeMode="NoResize"
-        Title="Duplicate Drawables Detected">
+        Title="检测到重复模型">
     <Grid Margin="5" Background="{DynamicResource Brush50}">
         <Grid.RowDefinitions>
             <RowDefinition Height="28"/>
@@ -41,7 +41,7 @@
         <TextBlock x:Name="DialogCaption" 
                    HorizontalAlignment="Stretch" 
                    Grid.Row="0" 
-                   Text="Duplicate Drawables Detected"
+                   Text="检测到重复模型"
                    Background="Gainsboro"
                    Foreground="Black"
                    FontWeight="SemiBold"
@@ -53,7 +53,7 @@
                    Margin="12,12,12,8"
                    TextWrapping="Wrap"
                    Foreground="{DynamicResource Brush950}"
-                   Text="The following drawables appear to be duplicates of existing items. Select which ones you want to add:"/>
+                   Text="以下模型看起来与现有项目重复。请选择要添加的项："/>
 
         <Border Grid.Row="2" 
                 Margin="12,4,12,8" 
@@ -113,7 +113,7 @@
                     VerticalAlignment="Center" 
                     Margin="0,0,12,0">
             <Button x:Name="BtnSelectAll" 
-                    Content="Select All" 
+                    Content="全选" 
                     Width="80" Height="28" 
                     Margin="4,0"
                     Background="White"
@@ -121,7 +121,7 @@
                     Foreground="Black"
                     Click="BtnSelectAll_Click"/>
             <Button x:Name="BtnSelectNone" 
-                    Content="Select None" 
+                    Content="全不选" 
                     Width="80" Height="28" 
                     Margin="4,0"
                     Background="White"
@@ -129,7 +129,7 @@
                     Foreground="Black"
                     Click="BtnSelectNone_Click"/>
             <Button x:Name="BtnCancel" 
-                    Content="Cancel All" 
+                    Content="全部取消" 
                     Width="80" Height="28" 
                     Margin="4,0"
                     Background="White"
@@ -137,7 +137,7 @@
                     Foreground="Black"
                     Click="BtnCancel_Click"/>
             <Button x:Name="BtnConfirm" 
-                    Content="Confirm" 
+                    Content="确认" 
                     Width="80" Height="28" 
                     Margin="4,0"
                     Background="#4CAF50"

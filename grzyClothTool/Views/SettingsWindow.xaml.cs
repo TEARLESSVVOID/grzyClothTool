@@ -89,15 +89,15 @@ namespace grzyClothTool.Views
                 if (isPathValid && CWHelper.SetGTAFolder(selectedGTAPath.FolderName))
                 {
                     OnPropertyChanged(nameof(GTAVPath));
-                    LogHelper.Log($"GTA V path set to: {selectedGTAPath.FolderName}", LogType.Info);
-W
+                    LogHelper.Log($"GTA V 路径已设置为：{selectedGTAPath.FolderName}", LogType.Info);
+
                     MainWindow.Instance?.PreviewHost?.RetryInitialization();
                 }
                 else
                 {
                     CustomMessageBox.Show(
-                        "That folder doesn't look like a valid GTA V installation (GTA5.exe was not found in it).\n\nPlease select the folder that contains GTA5.exe.",
-                        "Invalid GTA V folder",
+                        "该文件夹看起来不是有效的 GTA V 安装目录（其中未找到 GTA5.exe）。\n\n请选择包含 GTA5.exe 的文件夹。",
+                        "无效的 GTA V 文件夹",
                         CustomMessageBox.CustomMessageBoxButtons.OKOnly,
                         CustomMessageBox.CustomMessageBoxIcon.Warning);
                 }
@@ -106,7 +106,7 @@ W
 
         private void MainProjectsFolder_Click(object sender, RoutedEventArgs e)
         {
-            var title = e.Source.GetType().GetProperty("Title")?.GetValue(e.Source)?.ToString() ?? "Select Main Projects Folder";
+            var title = e.Source.GetType().GetProperty("Title")?.GetValue(e.Source)?.ToString() ?? "选择主项目文件夹";
 
             OpenFolderDialog selectedFolder = new()
             {
@@ -127,8 +127,8 @@ W
                     if (PersistentSettingsHelper.IsRootDrive(selectedFolder.FolderName))
                     {
                         CustomMessageBox.Show(
-                            "You cannot use a root drive (e.g., C:\\) as the main folder.\n\nPlease select or create a subfolder.",
-                            "Invalid Folder",
+                            "不能将根驱动器（如 C:\\）用作主文件夹。\n\n请选择或创建一个子文件夹。",
+                            "无效的文件夹",
                             CustomMessageBox.CustomMessageBoxButtons.OKOnly,
                             CustomMessageBox.CustomMessageBoxIcon.Warning);
                         return;
@@ -144,21 +144,21 @@ W
                     File.Delete(testFile);
 
                     MainProjectsFolder = selectedFolder.FolderName;
-                    LogHelper.Log($"Main projects folder updated to: {selectedFolder.FolderName}", LogType.Info);
+                    LogHelper.Log($"主项目文件夹已更新为：{selectedFolder.FolderName}", LogType.Info);
                 }
                 catch (UnauthorizedAccessException)
                 {
                     CustomMessageBox.Show(
-                        "Access denied. Please select a folder where you have write permissions.",
-                        "Error",
+                        "拒绝访问。请选择一个您拥有写入权限的文件夹。",
+                        "错误",
                         CustomMessageBox.CustomMessageBoxButtons.OKOnly,
                         CustomMessageBox.CustomMessageBoxIcon.Error);
                 }
                 catch (Exception ex)
                 {
                     CustomMessageBox.Show(
-                        $"Error setting main projects folder: {ex.Message}",
-                        "Error",
+                        $"设置主项目文件夹时出错：{ex.Message}",
+                        "错误",
                         CustomMessageBox.CustomMessageBoxButtons.OKOnly,
                         CustomMessageBox.CustomMessageBoxIcon.Error);
                 }

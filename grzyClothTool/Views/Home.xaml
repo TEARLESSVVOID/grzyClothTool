@@ -53,18 +53,18 @@
             <ColumnDefinition Width="2*" />
         </Grid.ColumnDefinitions>
 
-        <GroupBox Style="{StaticResource FixedGroupBox}" Header="Start your journey" Grid.Column="0" Margin="2">
+        <GroupBox Style="{StaticResource FixedGroupBox}" Header="开始你的旅程" Grid.Column="0" Margin="2">
             <DockPanel>
-                <c:CustomButton Label="Close" Height="60" DockPanel.Dock="Bottom" Padding="5" CornerRadius="5" MyBtnClickEvent="Close_Click" />
+                <c:CustomButton Label="关闭" Height="60" DockPanel.Dock="Bottom" Padding="5" CornerRadius="5" MyBtnClickEvent="Close_Click" />
 
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel>
-                        <c:CustomButton Label="Create new project" AutomationProperties.AutomationId="Create new project" Height="100" FontSize="20" Padding="5" CornerRadius="5" MyBtnClickEvent="CreateNew_Click" />
-                        <c:CustomButton Label="Import project" Height="60" Padding="5" CornerRadius="5" MyBtnClickEvent="ImportProject_Click" />
-                        <c:CustomButton Label="Open addon" Height="60" Padding="5" CornerRadius="5" MyBtnClickEvent="OpenAddon_Click" />
-                        <c:CustomButton Label="Open save" Height="60" Padding="5" CornerRadius="5" MyBtnClickEvent="OpenSave_Click" />
+                        <c:CustomButton Label="创建新项目" AutomationProperties.AutomationId="Create new project" Height="100" FontSize="20" Padding="5" CornerRadius="5" MyBtnClickEvent="CreateNew_Click" />
+                        <c:CustomButton Label="导入项目" Height="60" Padding="5" CornerRadius="5" MyBtnClickEvent="ImportProject_Click" />
+                        <c:CustomButton Label="打开附加包" Height="60" Padding="5" CornerRadius="5" MyBtnClickEvent="OpenAddon_Click" />
+                        <c:CustomButton Label="打开存档" Height="60" Padding="5" CornerRadius="5" MyBtnClickEvent="OpenSave_Click" />
 
-                        <TextBlock Text="Recently opened" 
+                        <TextBlock Text="最近打开" 
                                    FontSize="14" 
                                    FontWeight="SemiBold" 
                                    Margin="5,20,5,8" 
@@ -140,10 +140,10 @@
                                                                                    Foreground="{DynamicResource Brush800}">
                                                                             <TextBlock.Style>
                                                                                 <Style TargetType="TextBlock">
-                                                                                    <Setter Property="Text" Value="SELF-CONTAINED"/>
+                                                                                    <Setter Property="Text" Value="自包含"/>
                                                                                     <Style.Triggers>
                                                                                         <DataTrigger Binding="{Binding IsExternal}" Value="True">
-                                                                                            <Setter Property="Text" Value="EXTERNAL"/>
+                                                                                            <Setter Property="Text" Value="外部引用"/>
                                                                                         </DataTrigger>
                                                                                     </Style.Triggers>
                                                                                 </Style>
@@ -162,7 +162,7 @@
                                                                         <TextBlock FontSize="10" 
                                                                             Foreground="{DynamicResource Brush800}">
                                                                             <Run Text="{Binding AddonCount, Mode=OneWay}"/>
-                                                                            <Run Text=" addons"/>
+                                                                            <Run Text=" 个附加包"/>
                                                                         </TextBlock>
                                                                     </Border>
                                                                     <Border Background="{DynamicResource Brush200}"
@@ -172,7 +172,7 @@
                                                                         <TextBlock FontSize="10" 
                                                                             Foreground="{DynamicResource Brush800}">
                                                                             <Run Text="{Binding DrawableCount, Mode=OneWay}"/>
-                                                                            <Run Text=" drawables"/>
+                                                                            <Run Text=" 个模型"/>
                                                                         </TextBlock>
                                                                     </Border>
                                                                 </StackPanel>
@@ -189,7 +189,7 @@
                                                                                         Margin="0,0,4,0"/>
                                                                     <TextBlock FontSize="10" 
                                                                                Foreground="{DynamicResource Brush600}">
-                                                                        <Run Text="{Binding LastModified, StringFormat='{}Last modified: {0:yyyy-MM-dd HH:mm}'}"/>
+                                                                        <Run Text="{Binding LastModified, StringFormat='{}最后修改: {0:yyyy-MM-dd HH:mm}'}"/>
                                                                     </TextBlock>
                                                                 </StackPanel>
 
@@ -257,7 +257,7 @@
                                                 Foreground="{DynamicResource Brush400}"
                                                 HorizontalAlignment="Center"
                                                 Margin="0,0,0,10"/>
-                            <TextBlock Text="No recent projects" 
+                            <TextBlock Text="暂无最近项目" 
                                        FontSize="12" 
                                        FontStyle="Italic" 
                                        Foreground="{DynamicResource Brush600}"
@@ -280,7 +280,7 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <GroupBox Style="{StaticResource FixedGroupBox}" Header="Explore my other tools" Grid.Column="0" Grid.Row="1" Margin="2">
+            <GroupBox Style="{StaticResource FixedGroupBox}" Header="探索我的其他工具" Grid.Column="0" Grid.Row="1" Margin="2">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <ItemsControl ItemsSource="{Binding OtherTools}" Padding="4">
                         <ItemsControl.ItemTemplate>
@@ -337,7 +337,7 @@
                                                                                VerticalAlignment="Center"
                                                                                Margin="0,0,5,0"
                                                                                UseLayoutRounding="True"/>
-                                                    <TextBlock Text="Click to learn more" 
+                                                    <TextBlock Text="点击了解更多" 
                                                                       FontSize="12" 
                                                                       FontWeight="Medium"
                                                                       Foreground="{DynamicResource Brush950}"
@@ -355,20 +355,20 @@
                 </ScrollViewer>
             </GroupBox>
 
-            <GroupBox Style="{StaticResource FixedGroupBox}" Header="Did you know?" Grid.Column="0" Grid.Row="0" Margin="2">
+            <GroupBox Style="{StaticResource FixedGroupBox}" Header="你知道吗？" Grid.Column="0" Grid.Row="0" Margin="2">
                 <TextBlock Text="{Binding RandomDidYouKnow}" FontSize="14" FontStyle="Italic" Padding="5" Margin="5" TextWrapping="WrapWithOverflow"  />
             </GroupBox>
 
-            <GroupBox Style="{StaticResource FixedGroupBox}" Header="Latest changes" Grid.Column="0" Grid.Row="2" Margin="2">
+            <GroupBox Style="{StaticResource FixedGroupBox}" Header="最新更新" Grid.Column="0" Grid.Row="2" Margin="2">
                 <DockPanel Margin="5">
                     <StackPanel DockPanel.Dock="Top" Margin="0,0,0,8">
                         <TextBlock FontSize="13" FontWeight="Bold" Margin="0,0,0,3">
-                            <Run Text="Version: " />
+                            <Run Text="版本: " />
                             <Run Text="{Binding LatestVersion, Mode=OneWay}" />
                         </TextBlock>
                     </StackPanel>
 
-                    <c:CustomButton Label="View Full Changelog on GitHub" Height="35" DockPanel.Dock="Bottom" Margin="0,5,0,0" Padding="5" CornerRadius="5" MyBtnClickEvent="ViewChangelog_Click" />
+                    <c:CustomButton Label="在 GitHub 查看完整更新日志" Height="35" DockPanel.Dock="Bottom" Margin="0,5,0,0" Padding="5" CornerRadius="5" MyBtnClickEvent="ViewChangelog_Click" />
 
                     <ScrollViewer VerticalScrollBarVisibility="Auto">
                         <ItemsControl ItemsSource="{Binding ChangelogHighlights}">
@@ -390,7 +390,7 @@
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
 
-                <GroupBox Style="{StaticResource FixedGroupBox}" Header="Supporters" Margin="2" Padding="5" Grid.Row="0">
+                <GroupBox Style="{StaticResource FixedGroupBox}" Header="赞助者" Margin="2" Padding="5" Grid.Row="0">
                     <ScrollViewer VerticalScrollBarVisibility="Auto">
                         <ItemsControl ItemsSource="{Binding PatreonList}">
                             <ItemsControl.ItemTemplate>

@@ -44,10 +44,10 @@ namespace grzyClothTool.Views
             (!RequiresGender || HasGender) &&
             (!RequiresDrawableType || HasDrawableType);
 
-        public string GenderText => HasGender ? GetGenderDisplayName(Gender.Value) : "Gender not set";
+        public string GenderText => HasGender ? GetGenderDisplayName(Gender.Value) : "未设置性别";
         public string DrawableText => HasDrawableType
-            ? $"{(IsProp == true ? "Prop" : "Component")} / {DrawableTypeName}"
-            : "Properties not set";
+            ? $"{(IsProp == true ? "道具" : "组件")} / {DrawableTypeName}"
+            : "未设置属性";
 
         public DrawableImportResolveItem(
             string filePath,
@@ -91,7 +91,7 @@ namespace grzyClothTool.Views
 
         public static string GetGenderDisplayName(Enums.SexType gender)
         {
-            return gender == Enums.SexType.male ? "Male" : "Female";
+            return gender == Enums.SexType.male ? "男性" : "女性";
         }
 
         private void OnResolvedPropertiesChanged()
@@ -117,8 +117,8 @@ namespace grzyClothTool.Views
         private readonly bool _showDrawableProperties;
         private bool _isApplyingBulkUpdate;
 
-        public List<string> GenderTypes { get; set; } = ["Female", "Male"];
-        public List<string> AssetTypes { get; set; } = ["Component", "Prop"];
+        public List<string> GenderTypes { get; set; } = ["女性", "男性"];
+        public List<string> AssetTypes { get; set; } = ["组件", "道具"];
         public ObservableCollection<DrawableImportResolveItem> Items { get; set; } = [];
         public Dictionary<string, Enums.SexType> SelectedGenders { get; private set; } = [];
         public Dictionary<string, (bool IsProp, int DrawableType)> SelectedDrawableTypes { get; private set; } = [];
@@ -136,8 +136,8 @@ namespace grzyClothTool.Views
             {
                 var unresolvedCount = Items.Count(x => !x.IsResolved);
                 return unresolvedCount == 1
-                    ? "Resolve 1 drawable before import"
-                    : $"Resolve {unresolvedCount} drawables before import";
+                    ? "导入前需解决 1 个模型"
+                    : $"导入前需解决 {unresolvedCount} 个模型";
             }
         }
         public string HelpText
@@ -147,18 +147,18 @@ namespace grzyClothTool.Views
                 var parts = new List<string>();
                 if (_showGender)
                 {
-                    parts.Add("gender");
+                    parts.Add("性别");
                 }
 
                 if (_showDrawableProperties)
                 {
-                    parts.Add("drawable properties");
+                    parts.Add("模型属性");
                 }
 
-                return $"Click rows to check them, then apply {string.Join(" and ", parts)} to checked files. Resolved files are hidden unless Show resolved is enabled.";
+                return $"点击行以勾选，然后将{string.Join(" 和 ", parts)}应用到勾选的文件。已解决的文件会隐藏，除非启用了'显示已解决'。";
             }
         }
-        public string SelectionSummary => $"{Items.Count(x => x.IsSelected)} checked, {Items.Count(x => x.IsResolved)} of {Items.Count} resolved";
+        public string SelectionSummary => $"{Items.Count(x => x.IsSelected)} 个已勾选，{Items.Count(x => x.IsResolved)}/{Items.Count} 个已解决";
 
         private bool _showResolvedItems;
         public bool ShowResolvedItems
@@ -208,7 +208,7 @@ namespace grzyClothTool.Views
             }
         }
 
-        public bool IsProp => SelectedAssetType == "Prop";
+        public bool IsProp => SelectedAssetType == "道具";
         public bool IsAssetTypeSelected => DrawableTypes.Count > 0;
         public bool IsGenderApplyEnabled => SelectedGender != null && GetControlTargetItems().Any(x => x.RequiresGender);
         public bool IsDrawableApplyEnabled => SelectedDrawableType != null && GetControlTargetItems().Any(x => x.RequiresDrawableType);
@@ -299,7 +299,7 @@ namespace grzyClothTool.Views
                 return;
             }
 
-            var gender = SelectedGender == "Male" ? Enums.SexType.male : Enums.SexType.female;
+            var gender = SelectedGender == "男性" ? Enums.SexType.male : Enums.SexType.female;
             var targetItems = GetControlTargetItems()
                 .Where(x => x.RequiresGender)
                 .ToList();
@@ -400,7 +400,7 @@ namespace grzyClothTool.Views
 
             if (item.RequiresGender && !item.HasGender && SelectedGender != null)
             {
-                var gender = SelectedGender == "Male" ? Enums.SexType.male : Enums.SexType.female;
+                var gender = SelectedGender == "男性" ? Enums.SexType.male : Enums.SexType.female;
                 item.SetGender(gender);
             }
 
@@ -503,8 +503,8 @@ namespace grzyClothTool.Views
         {
             DrawableTypes = assetType switch
             {
-                "Component" => EnumHelper.GetDrawableTypeList(),
-                "Prop" => EnumHelper.GetPropTypeList(),
+                "组件" => EnumHelper.GetDrawableTypeList(),
+                "道具" => EnumHelper.GetPropTypeList(),
                 _ => [],
             };
         }
@@ -525,7 +525,7 @@ namespace grzyClothTool.Views
 
             if (_showDrawableProperties && item.HasDrawableType)
             {
-                var assetType = item.IsProp == true ? "Prop" : "Component";
+                var assetType = item.IsProp == true ? "道具" : "组件";
                 SelectedAssetType = assetType;
                 SetDrawableTypeOptions(assetType);
                 SelectedDrawableType = item.DrawableTypeName;

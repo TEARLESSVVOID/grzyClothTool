@@ -106,7 +106,7 @@ public class SaveBackupFile
                 if (!_pausedWarningLogged && _pausedWithChangesTime >= _autoSaveInterval)
                 {
                     _pausedWarningLogged = true;
-                    LogHelper.Log("Auto-save has been paused for over a minute while changes are pending. It will resume when the current operation finishes.", Views.LogType.Warning);
+                    LogHelper.Log("自动保存已暂停超过一分钟，但仍有待保存的更改。当前操作完成后将恢复保存。", Views.LogType.Warning);
                 }
             }
             else
@@ -149,7 +149,7 @@ public class SaveBackupFile
         {
             var timer = new Stopwatch();
             timer.Start();
-            LogHelper.Log("Started saving...");
+            LogHelper.Log("开始保存...");
 
             try
             {
@@ -161,7 +161,7 @@ public class SaveBackupFile
                     string.IsNullOrEmpty(projectName) ||
                     !Directory.Exists(mainProjectsFolder))
                 {
-                    LogHelper.Log("Could not auto-save: Project folder not configured or project name not set", Views.LogType.Warning);
+                    LogHelper.Log("无法自动保存：项目文件夹未配置或项目名称未设置", Views.LogType.Warning);
                     return;
                 }
 
@@ -173,13 +173,13 @@ public class SaveBackupFile
                 await RotateSaveBackupAsync(autoSavePath);
                 await WriteSaveFileAtomicallyAsync(autoSavePath);
 
-                LogHelper.Log($"Auto-saved to {autoSavePath} in {timer.ElapsedMilliseconds}ms");
+                LogHelper.Log($"已自动保存到 {autoSavePath}（耗时 {timer.ElapsedMilliseconds}ms）");
                 SaveCreated?.Invoke();
                 SetUnsavedChanges(false);
             }
             catch (Exception ex)
             {
-                LogHelper.Log($"Auto-save failed: {ex.Message}", Views.LogType.Error);
+                LogHelper.Log($"自动保存失败：{ex.Message}", Views.LogType.Error);
             }
         }
         finally
@@ -194,7 +194,7 @@ public class SaveBackupFile
 
         MainWindow.Instance.Dispatcher.Invoke(() =>
         {
-            string unsavedText = " (Unsaved changes)";
+            string unsavedText = "（未保存的更改）";
             bool titleContainsUnsaved = MainWindow.Instance.Title.Contains(unsavedText);
 
             if (status && !titleContainsUnsaved)
@@ -216,7 +216,7 @@ public class SaveBackupFile
 
         MainWindow.Instance.Dispatcher.Invoke(() =>
         {
-            var clickResult = Show("You have unsaved changes. Do you want to continue with this action?", "Unsaved changes", CustomMessageBoxButtons.OKCancel, CustomMessageBoxIcon.Warning);
+            var clickResult = Show("您有未保存的更改。是否要继续此操作？", "未保存的更改", CustomMessageBoxButtons.OKCancel, CustomMessageBoxIcon.Warning);
 
             result = clickResult == CustomMessageBoxResult.OK;
         });
@@ -233,7 +233,7 @@ public class SaveBackupFile
         }
         catch (Exception ex)
         {
-            LogHelper.Log($"Failed to load save from {filePath}: {ex.Message}", Views.LogType.Error);
+            LogHelper.Log($"从 {filePath} 加载存档失败：{ex.Message}", Views.LogType.Error);
 
             var backupFiles = GetBackupSaveFiles(filePath);
             if (backupFiles.Count == 0)
@@ -246,13 +246,13 @@ public class SaveBackupFile
             {
                 var newestBackup = backupFiles[0];
                 var message =
-                    $"This save file could not be loaded and is probably broken.\n\n" +
-                    $"Save file:\n{filePath}\n\n" +
-                    $"Error:\n{ex.Message}\n\n" +
-                    $"Found {backupFiles.Count} backup save(s). The newest backup was created on {newestBackup.CreatedAt:g}.\n\n" +
-                    "Do you want to load the newest working backup instead?";
+                    $"此存档文件无法加载，可能已损坏。\n\n" +
+                    $"存档文件：\n{filePath}\n\n" +
+                    $"错误：\n{ex.Message}\n\n" +
+                    $"找到 {backupFiles.Count} 个备份存档。最新的备份创建于 {newestBackup.CreatedAt:g}。\n\n" +
+                    "是否改为加载最新的可用备份？";
 
-                var result = Show(message, "Broken Save File", CustomMessageBoxButtons.YesNo, CustomMessageBoxIcon.Warning);
+                var result = Show(message, "存档文件损坏", CustomMessageBoxButtons.YesNo, CustomMessageBoxIcon.Warning);
                 useBackup = result == CustomMessageBoxResult.Yes;
             });
 
@@ -267,11 +267,11 @@ public class SaveBackupFile
                 try
                 {
                     await LoadSaveFileCoreAsync(backupFile.FilePath, filePath);
-                    LogHelper.Log($"Recovered project from backup save: {backupFile.FilePath}", Views.LogType.Warning);
+                    LogHelper.Log($"已从备份存档中恢复项目：{backupFile.FilePath}", Views.LogType.Warning);
 
                     MainWindow.Instance.Dispatcher.Invoke(() =>
                     {
-                        Show($"Loaded backup save:\n{backupFile.FilePath}", "Backup Loaded", CustomMessageBoxButtons.OKOnly, CustomMessageBoxIcon.Information);
+                        Show($"已加载备份存档：\n{backupFile.FilePath}", "已加载备份", CustomMessageBoxButtons.OKOnly, CustomMessageBoxIcon.Information);
                     });
 
                     return;
@@ -279,11 +279,11 @@ public class SaveBackupFile
                 catch (Exception backupException)
                 {
                     lastBackupException = backupException;
-                    LogHelper.Log($"Backup save failed to load ({backupFile.FilePath}): {backupException.Message}", Views.LogType.Error);
+                    LogHelper.Log($"备份存档加载失败（{backupFile.FilePath}）：{backupException.Message}", Views.LogType.Error);
                 }
             }
 
-            throw new InvalidOperationException("The original save file and all available backups failed to load.", lastBackupException ?? ex);
+            throw new InvalidOperationException("原始存档文件和所有可用备份均加载失败。", lastBackupException ?? ex);
         }
     }
 

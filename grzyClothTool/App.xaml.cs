@@ -183,7 +183,7 @@ namespace grzyClothTool
                 }
                 else
                 {
-                    throw new Exception("Failed to download required file. Try again later");
+                    throw new Exception("无法下载所需文件。请稍后重试");
                 }
             }
             catch (HttpRequestException ex)
@@ -215,7 +215,7 @@ namespace grzyClothTool
         {
             Exception ex = (Exception)e.ExceptionObject;
 
-            Show($"An error occurred: {ex.Message}", "Error", CustomMessageBoxButtons.OKOnly);
+            Show($"发生错误：{ex.Message}", "错误", CustomMessageBoxButtons.OKOnly);
             var date = DateTime.Now.ToString("yyyy-MM-dd-HH-mm-ss");
             var path = Path.Combine(AppContext.BaseDirectory, $"error-{date}.log");
             File.WriteAllText(path, ex.ToString());

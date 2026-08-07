@@ -124,8 +124,8 @@ public class GTextureEmbedded : INotifyPropertyChanged
 
         if (textureData == null)
         {
-            OriginalName = "Missing texture";
-            Details.Name = "Missing texture";
+            OriginalName = "缺失贴图";
+            Details.Name = "缺失贴图";
             Details.Type = type;
             Details.Width = 0;
             Details.Height = 0;

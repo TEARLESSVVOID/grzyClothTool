@@ -126,7 +126,7 @@ namespace grzyClothTool.Models
 
         public void CreateAddon()
         {
-            var name = "Addon " + (Addons.Count + 1);
+            var name = "附加包 " + (Addons.Count + 1);
 
             Addons.Add(new Addon(name));
             OnPropertyChanged("Addons");
@@ -217,13 +217,13 @@ namespace grzyClothTool.Models
 
             if (yddFiles.Length == 0)
             {
-                CustomMessageBox.Show($"No .ydd files found for selected .meta file ({Path.GetFileName(path)})", "Error");
+                CustomMessageBox.Show($"所选 .meta 文件未找到 .ydd 文件（{Path.GetFileName(path)}）", "错误");
                 return;
             }
 
             if (ymtFile == null)
             {
-                CustomMessageBox.Show($"No .ymt file found for selected .meta file ({Path.GetFileName(path)})", "Error");
+                CustomMessageBox.Show($"所选 .meta 文件未找到 .ymt 文件（{Path.GetFileName(path)}）", "错误");
                 return;
             }
 
@@ -775,17 +775,17 @@ namespace grzyClothTool.Models
                 var existingDuplicates = DuplicateDetector.CheckDrawableDuplicate(drawable);
                 if (existingDuplicates != null && existingDuplicates.Count > 0)
                 {
-                    var duplicateNames = string.Join("\n", existingDuplicates.Select(d => $"  • {d.Name} (Addon: {Addons.FirstOrDefault(a => a.Drawables.Contains(d))?.Name ?? "Unknown"})"));
-                    var message = $"A duplicate drawable has been detected!\n\nThe drawable you're trying to add appears to be identical to:\n{duplicateNames}\n\nThis new drawable will be added but marked as a duplicate.\n\nDo you want to continue?";
+                    var duplicateNames = string.Join("\n", existingDuplicates.Select(d => $"  • {d.Name}（附加包：{Addons.FirstOrDefault(a => a.Drawables.Contains(d))?.Name ?? "未知"}）"));
+                    var message = $"检测到重复模型！\n\n您要添加的模型与以下模型完全相同：\n{duplicateNames}\n\n该新模型将被添加并标记为重复项。\n\n是否继续？";
                     
                     var result = System.Windows.Application.Current.Dispatcher.Invoke(() =>
-                        Controls.CustomMessageBox.Show(message, "Duplicate Drawable Detected", 
+                        Controls.CustomMessageBox.Show(message, "检测到重复模型", 
                             Controls.CustomMessageBox.CustomMessageBoxButtons.OKCancel, 
                             Controls.CustomMessageBox.CustomMessageBoxIcon.Warning));
                     
                     if (result == Controls.CustomMessageBox.CustomMessageBoxResult.Cancel)
                     {
-                        LogHelper.Log($"Drawable '{Path.GetFileName(drawable.FilePath)}' was not added (user cancelled duplicate)", Views.LogType.Info);
+                        LogHelper.Log($"模型'{Path.GetFileName(drawable.FilePath)}'未添加（用户取消了重复项）", Views.LogType.Info);
                         return;
                     }
                 }
@@ -832,7 +832,7 @@ namespace grzyClothTool.Models
                 else
                 {
                     // Create a new Addon
-                    currentAddon = new Addon("Addon " + (currentAddonIndex + 1));
+                    currentAddon = new Addon("附加包 " + (currentAddonIndex + 1));
                     Addons.Add(currentAddon);
                 }
 

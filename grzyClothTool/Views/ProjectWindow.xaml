@@ -164,7 +164,7 @@ mc:Ignorable="d">
                                                                Height="16"
                                                                Foreground="{DynamicResource Brush700}"
                                                                Margin="0,0,6,0" />
-                                            <TextBlock Text="Drawables"
+                                            <TextBlock Text="模型"
                                                       FontSize="12"
                                                       FontWeight="SemiBold"
                                                       Foreground="{DynamicResource Brush900}"
@@ -200,7 +200,7 @@ mc:Ignorable="d">
                                                         Padding="0,2"
                                                         VerticalAlignment="Center" />
                                                 <TextBlock Grid.Column="1"
-                                                          Text="Search..."
+                                                          Text="搜索..."
                                                           Foreground="{DynamicResource Brush400}"
                                                           FontSize="11"
                                                           VerticalAlignment="Center"
@@ -269,7 +269,7 @@ mc:Ignorable="d">
                     </Grid.ColumnDefinitions>
 
                     <c:CustomButton Grid.Column="0" 
-                                   Label="ADD DRAWABLES" AutomationProperties.AutomationId="ADD DRAWABLES" 
+                                   Label="添加模型" AutomationProperties.AutomationId="ADD DRAWABLES" 
                                    MyBtnClickEvent="Add_DrawableAutoFile" 
                                    Padding="2,8" 
                                    CornerRadius="5" 
@@ -277,18 +277,18 @@ mc:Ignorable="d">
                                    DropdownEnabled="True">
                         <c:CustomButton.DropdownContent>
                             <StackPanel>
-                                <c:CustomButton Label="Select Folder (auto)" Height="32" FontSize="13" CornerRadius="5" Margin="0,0,0,2" MyBtnClickEvent="Add_DrawableAutoFolder" />
-                                <c:CustomButton Label="Select Files as Female" Height="32" FontSize="13" CornerRadius="5" Margin="0,2,0,0" MyBtnClickEvent="Add_DrawableFemaleFile" />
-                                <c:CustomButton Label="Select Folder as Female" Height="32" FontSize="13" CornerRadius="5" Margin="0,0,0,2" MyBtnClickEvent="Add_DrawableFemaleFolder" />
-                                <c:CustomButton Label="Select Files as Male" Height="32" FontSize="13" CornerRadius="5" Margin="0,2,0,0" MyBtnClickEvent="Add_DrawableMaleFile" />
-                                <c:CustomButton Label="Select Folder as Male" Height="32" FontSize="13" CornerRadius="5" Margin="0,0,0,0" MyBtnClickEvent="Add_DrawableMaleFolder" />
+                                <c:CustomButton Label="选择文件夹（自动识别）" Height="32" FontSize="13" CornerRadius="5" Margin="0,0,0,2" MyBtnClickEvent="Add_DrawableAutoFolder" />
+                                <c:CustomButton Label="选择文件 - 女性" Height="32" FontSize="13" CornerRadius="5" Margin="0,2,0,0" MyBtnClickEvent="Add_DrawableFemaleFile" />
+                                <c:CustomButton Label="选择文件夹 - 女性" Height="32" FontSize="13" CornerRadius="5" Margin="0,0,0,2" MyBtnClickEvent="Add_DrawableFemaleFolder" />
+                                <c:CustomButton Label="选择文件 - 男性" Height="32" FontSize="13" CornerRadius="5" Margin="0,2,0,0" MyBtnClickEvent="Add_DrawableMaleFile" />
+                                <c:CustomButton Label="选择文件夹 - 男性" Height="32" FontSize="13" CornerRadius="5" Margin="0,0,0,0" MyBtnClickEvent="Add_DrawableMaleFolder" />
                             </StackPanel>
                         </c:CustomButton.DropdownContent>
                     </c:CustomButton>
 
                     <c:CustomButton Grid.Column="1" 
                                    Image="TrashCanOutline" 
-                                   Tooltip="Delete selected drawable" 
+                                   Tooltip="删除选中的模型" 
                                    ToolTipService.InitialShowDelay="0" 
                                    MyBtnClickEvent="Delete_SelectedDrawable" 
                                    Padding="2,8" 
@@ -313,13 +313,13 @@ mc:Ignorable="d">
                Padding="2,2">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                 <c:CustomButton x:Name="PreviewButton"
-                               Label="3D PREVIEW" 
+                               Label="3D 预览" 
                                Width="150" 
                                MyBtnClickEvent="Preview_Btn" 
                                Padding="2,8" 
                                Margin="0,0,8,0"
                                CornerRadius="5" />
-                <c:CustomButton Label="BUILD" 
+                <c:CustomButton Label="生成" 
                                Width="150" 
                                MyBtnClickEvent="BuildResource_Btn" 
                                Padding="2,8"  

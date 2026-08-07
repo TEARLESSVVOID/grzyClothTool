@@ -99,7 +99,7 @@ namespace grzyClothTool.Views
 
             OpenFileDialog files = new()
             {
-                Title = $"Select drawable files ({btn.Label})",
+                Title = $"选择模型文件（{btn.Label}）",
                 Filter = "Drawable files (*.ydd)|*.ydd",
                 Multiselect = true
             };
@@ -110,17 +110,17 @@ namespace grzyClothTool.Views
 
                 try
                 {
-                    LogHelper.Log($"Scanning files to add...", LogType.Info);
+                    LogHelper.Log($"正在扫描要添加的文件...", LogType.Info);
 
                     await MainWindow.AddonManager.AddDrawables(files.FileNames, sexBtn);
 
-                    ProgressHelper.Stop("Added drawables in {0}", true);
+                    ProgressHelper.Stop("添加模型完成（耗时 {0}）", true);
                     SaveHelper.SetUnsavedChanges(true);
                 }
                 catch (Exception ex)
                 {
-                    LogHelper.Log($"Error adding drawables: {ex.Message}", LogType.Error);
-                    ProgressHelper.Stop("Failed to add drawables", false);
+                    LogHelper.Log($"添加模型出错：{ex.Message}", LogType.Error);
+                    ProgressHelper.Stop("添加模型失败", false);
                 }
             }
         }
@@ -133,7 +133,7 @@ namespace grzyClothTool.Views
 
             OpenFolderDialog folder = new()
             {
-                Title = $"Select a folder containing drawable files ({btn.Tag})",
+                Title = $"选择包含模型文件的文件夹（{btn.Tag}）",
                 Multiselect = true
             };
 
@@ -143,7 +143,7 @@ namespace grzyClothTool.Views
 
                 try
                 {
-                    LogHelper.Log($"Scanning files to add...", LogType.Info);
+                    LogHelper.Log($"正在扫描要添加的文件...", LogType.Info);
 
                     var allFiles = await Task.Run(() =>
                     {
@@ -166,21 +166,21 @@ namespace grzyClothTool.Views
 
                     if (allFiles.Length == 0)
                     {
-                        ProgressHelper.Stop("No drawable files found", false);
+                        ProgressHelper.Stop("未找到模型文件", false);
                         return;
                     }
 
-                    LogHelper.Log($"Adding {allFiles.Length} drawable files from {folder.FolderNames.Length} folder(s)...", LogType.Info);
+                    LogHelper.Log($"正在从 {folder.FolderNames.Length} 个文件夹添加 {allFiles.Length} 个模型文件...", LogType.Info);
 
                     await MainWindow.AddonManager.AddDrawables(allFiles, sexBtn);
 
-                    ProgressHelper.Stop($"Added {allFiles.Length} drawables in {{0}}", true);
+                    ProgressHelper.Stop($"添加 {allFiles.Length} 个模型完成（耗时 {{0}}）", true);
                     SaveHelper.SetUnsavedChanges(true);
                 }
                 catch (Exception ex)
                 {
-                    LogHelper.Log($"Error adding drawables: {ex.Message}", LogType.Error);
-                    ProgressHelper.Stop("Failed to add drawables", false);
+                    LogHelper.Log($"添加模型出错：{ex.Message}", LogType.Error);
+                    ProgressHelper.Stop("添加模型失败", false);
                 }
             }
         }
@@ -208,8 +208,8 @@ namespace grzyClothTool.Views
             OpenFileDialog files = new()
             {
                 Title = forcedGender.HasValue
-                    ? $"Select drawable files ({GetGenderDisplayName(forcedGender.Value)})"
-                    : "Select drawable files",
+                    ? $"选择模型文件（{GetGenderDisplayName(forcedGender.Value)}）"
+                    : "选择模型文件",
                 Filter = "Drawable files (*.ydd)|*.ydd",
                 Multiselect = true
             };
@@ -245,8 +245,8 @@ namespace grzyClothTool.Views
             OpenFolderDialog folder = new()
             {
                 Title = forcedGender.HasValue
-                    ? $"Select folder(s) containing drawable files ({GetGenderDisplayName(forcedGender.Value)})"
-                    : "Select folder(s) containing drawable files",
+                    ? $"选择包含模型文件的文件夹（{GetGenderDisplayName(forcedGender.Value)}）"
+                    : "选择包含模型文件的文件夹",
                 Multiselect = true
             };
 
@@ -259,7 +259,7 @@ namespace grzyClothTool.Views
 
             try
             {
-                LogHelper.Log("Scanning files to add...", LogType.Info);
+                LogHelper.Log("正在扫描要添加的文件...", LogType.Info);
 
                 var allFiles = await Task.Run(() =>
                 {
@@ -282,18 +282,18 @@ namespace grzyClothTool.Views
 
                 if (allFiles.Length == 0)
                 {
-                    ProgressHelper.Stop("No drawable files found", false);
+                    ProgressHelper.Stop("未找到模型文件", false);
                     return;
                 }
 
-                ProgressHelper.Stop($"Found {allFiles.Length} drawable files in {{0}}", true);
+                ProgressHelper.Stop($"已在 {{0}} 内找到 {allFiles.Length} 个模型文件", true);
 
                 await AddDrawablesByDetectedGenderAsync(allFiles, forcedGender);
             }
             catch (Exception ex)
             {
-                LogHelper.Log($"Error adding drawables: {ex.Message}", LogType.Error);
-                ProgressHelper.Stop("Failed to add drawables", false);
+                LogHelper.Log($"添加模型出错：{ex.Message}", LogType.Error);
+                ProgressHelper.Stop("添加模型失败", false);
             }
         }
 
@@ -308,7 +308,7 @@ namespace grzyClothTool.Views
             var resolution = ResolveDrawableImport(files, forcedGender);
             if (resolution == null)
             {
-                LogHelper.Log("Adding drawables cancelled while resolving import settings.", LogType.Info);
+                LogHelper.Log("解决导入设置时已取消添加模型。", LogType.Info);
                 return;
             }
 
@@ -325,7 +325,7 @@ namespace grzyClothTool.Views
 
             try
             {
-                LogHelper.Log($"Adding {files.Count} drawable file(s): {maleFiles.Length} male, {femaleFiles.Length} female.", LogType.Info);
+                LogHelper.Log($"正在添加 {files.Count} 个模型文件：{maleFiles.Length} 个男性，{femaleFiles.Length} 个女性。", LogType.Info);
 
                 if (maleFiles.Length > 0)
                 {
@@ -343,13 +343,13 @@ namespace grzyClothTool.Views
                     await MainWindow.AddonManager.AddDrawables(femaleFiles, Enums.SexType.female, resolvedDrawableTypes: femaleTypes);
                 }
 
-                ProgressHelper.Stop("Added drawables in {0}", true);
+                ProgressHelper.Stop("添加模型完成（耗时 {0}）", true);
                 SaveHelper.SetUnsavedChanges(true);
             }
             catch (Exception ex)
             {
-                LogHelper.Log($"Error adding drawables: {ex.Message}", LogType.Error);
-                ProgressHelper.Stop("Failed to add drawables", false);
+                LogHelper.Log($"添加模型出错：{ex.Message}", LogType.Error);
+                ProgressHelper.Stop("添加模型失败", false);
             }
         }
 
@@ -361,7 +361,7 @@ namespace grzyClothTool.Views
 
         private static string GetGenderDisplayName(Enums.SexType gender)
         {
-            return gender == Enums.SexType.male ? "Male" : "Female";
+            return gender == Enums.SexType.male ? "男性" : "女性";
         }
 
         private static DrawableImportResolution ResolveDrawableImport(IEnumerable<string> files, Enums.SexType? forcedGender)
@@ -448,17 +448,17 @@ namespace grzyClothTool.Views
 
             if (count == 0)
             {
-                CustomMessageBox.Show("No drawable(s) selected", "Delete drawable", CustomMessageBox.CustomMessageBoxButtons.OKOnly);
+                CustomMessageBox.Show("未选择模型", "删除模型", CustomMessageBox.CustomMessageBoxButtons.OKOnly);
                 return;
             }
 
             var message = count == 1
-                ? $"Are you sure you want to delete this drawable? ({Addon.SelectedDrawable.Name})"
-                : $"Are you sure you want to delete these {count} selected drawables?";
+                ? $"确定要删除这个模型吗？（{Addon.SelectedDrawable.Name}）"
+                : $"确定要删除这 {count} 个选中的模型吗？";
 
-            message += "\nThis will CHANGE NUMBERS of everything after this drawable!\n\nDo you want to replace with reserved slot instead?";
+            message += "\n这将改变此模型之后所有模型的编号！\n\n是否改用保留槽位替换？";
 
-            var result = CustomMessageBox.Show(message, "Delete drawable", CustomMessageBox.CustomMessageBoxButtons.DeleteReplaceCancel);
+            var result = CustomMessageBox.Show(message, "删除模型", CustomMessageBox.CustomMessageBoxButtons.DeleteReplaceCancel);
             if (result == CustomMessageBox.CustomMessageBoxResult.Delete)
             {
                 MainWindow.AddonManager.DeleteDrawables([.. Addon.SelectedDrawables]);
@@ -507,9 +507,9 @@ namespace grzyClothTool.Views
         {
             if (string.IsNullOrEmpty(MainWindow.AddonManager.ProjectName))
             {
-                CustomMessageBox.Show("No project is currently loaded. Please create or open a project first.", 
-                    "No Project", 
-                    CustomMessageBox.CustomMessageBoxButtons.OKOnly, 
+                CustomMessageBox.Show("当前未加载项目。请先创建或打开项目。",
+                    "无项目",
+                    CustomMessageBox.CustomMessageBoxButtons.OKOnly,
                     CustomMessageBox.CustomMessageBoxIcon.Warning);
                 return;
             }
@@ -642,7 +642,7 @@ namespace grzyClothTool.Views
             }
             catch (Exception ex)
             {
-                LogHelper.Log($"Error in DragEnter: {ex.Message}", LogType.Error);
+                LogHelper.Log($"拖入事件出错：{ex.Message}", LogType.Error);
                 e.Effects = WpfDragDropEffects.None;
             }
             
@@ -671,7 +671,7 @@ namespace grzyClothTool.Views
             }
             catch (Exception ex)
             {
-                LogHelper.Log($"Error in DragOver: {ex.Message}", LogType.Error);
+                LogHelper.Log($"拖过事件出错：{ex.Message}", LogType.Error);
                 e.Effects = WpfDragDropEffects.None;
             }
             
@@ -704,7 +704,7 @@ namespace grzyClothTool.Views
                     }
                     else
                     {
-                        LogHelper.Log($"Could not extract files", LogType.Error);
+                        LogHelper.Log("无法提取文件", LogType.Error);
                         e.Handled = true;
                         return;
                     }
@@ -726,11 +726,11 @@ namespace grzyClothTool.Views
 
                 if (inaccessibleFiles.Count > 0)
                 {
-                    var message = $"The following file(s) could not be accessed:\n\n" +
+                    var message = $"以下文件无法访问：\n\n" +
                                   string.Join("\n", inaccessibleFiles.Select(Path.GetFileName)) +
-                                  "\n\nThey may be virtual paths. Please extract them to a folder first and drag from there.";
+                                  "\n\n它们可能是虚拟路径。请先将其提取到文件夹，再从那里拖入。";
                     
-                    CustomMessageBox.Show(message, "Files Not Accessible", 
+                    CustomMessageBox.Show(message, "文件无法访问", 
                         CustomMessageBox.CustomMessageBoxButtons.OKOnly, 
                         CustomMessageBox.CustomMessageBoxIcon.Warning);
                 }
@@ -745,11 +745,11 @@ namespace grzyClothTool.Views
             }
             catch (Exception ex)
             {
-                LogHelper.Log($"Error in Drop event: {ex.Message}", LogType.Error);
+                LogHelper.Log($"拖放事件出错：{ex.Message}", LogType.Error);
                 
                 CustomMessageBox.Show(
-                    $"An error occurred while processing dropped files:\n\n{ex.Message}",
-                    "Drag & Drop Error",
+                    $"处理拖入的文件时出错：\n\n{ex.Message}",
+                    "拖放错误",
                     CustomMessageBox.CustomMessageBoxButtons.OKOnly,
                     CustomMessageBox.CustomMessageBoxIcon.Error);
             }

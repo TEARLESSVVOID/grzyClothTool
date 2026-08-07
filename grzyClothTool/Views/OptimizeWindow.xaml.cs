@@ -224,7 +224,7 @@ namespace grzyClothTool.Views
             if (!IsTextureDownsizeEnabled && !IsTextureCompressionEnabled)
             {
                 Close();
-                CustomMessageBox.Show("No optimization options selected");
+                CustomMessageBox.Show("未选择优化选项");
                 return;
             }
 
@@ -244,7 +244,7 @@ namespace grzyClothTool.Views
                 };
             } 
 
-            LogHelper.Log("Textures will be optimized during resource build");
+            LogHelper.Log("贴图将在资源生成时进行优化");
             Close();
         }
 

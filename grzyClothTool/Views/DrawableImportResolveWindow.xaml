@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:c="clr-namespace:grzyClothTool.Controls"
         mc:Ignorable="d"
-        Title="Resolve drawable import"
+        Title="解决模型导入冲突"
         ResizeMode="NoResize"
         Background="{DynamicResource Brush50}"
         WindowStartupLocation="CenterOwner"
@@ -65,17 +65,17 @@
                                    FontSize="12"
                                    VerticalAlignment="Center"/>
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                            <CheckBox Content="Show resolved"
+                            <CheckBox Content="显示已解决的"
                                       IsChecked="{Binding ShowResolvedItems, Mode=TwoWay}"
                                       VerticalAlignment="Center"
                                       Margin="4,0,10,0"
                                       Foreground="{DynamicResource Brush700}"/>
-                            <Button Content="Select All"
+                            <Button Content="全选"
                                     Width="80"
                                     Height="26"
                                     Margin="4,0,0,0"
                                     Click="SelectAll_Click"/>
-                            <Button Content="Select None"
+                            <Button Content="全不选"
                                     Width="86"
                                     Height="26"
                                     Margin="4,0,0,0"
@@ -166,13 +166,13 @@
                     </Grid.ColumnDefinitions>
                     <c:ModernLabelComboBox
                         Grid.Column="0"
-                        Label="Gender"
+                        Label="性别"
                         ItemsSource="{Binding GenderTypes}"
                         SelectedItem="{Binding SelectedGender}"
                         Margin="0,0,0,5"/>
                     <c:CustomButton
                         Grid.Column="2"
-                        Label="Apply gender"
+                        Label="应用性别"
                         CornerRadius="5"
                         Height="40"
                         VerticalAlignment="Top"
@@ -192,21 +192,21 @@
                     </Grid.ColumnDefinitions>
                     <c:ModernLabelComboBox
                         Grid.Column="0"
-                        Label="Asset type"
+                        Label="资源类型"
                         ItemsSource="{Binding AssetTypes}"
                         SelectedItem="{Binding SelectedAssetType}"
                         Margin="0,0,0,5"
                         IsUpdated="AssetType_IsUpdated"/>
                     <c:ModernLabelComboBox
                         Grid.Column="2"
-                        Label="Drawable type"
+                        Label="模型类型"
                         IsEnabled="{Binding IsAssetTypeSelected}"
                         ItemsSource="{Binding DrawableTypes}"
                         SelectedItem="{Binding SelectedDrawableType}"
                         Margin="0,0,0,5"/>
                     <c:CustomButton
                         Grid.Column="4"
-                        Label="Apply properties"
+                        Label="应用属性"
                         CornerRadius="5"
                         Height="40"
                         VerticalAlignment="Top"
@@ -222,13 +222,13 @@
                 HorizontalAlignment="Left"
                 CornerRadius="5"
                 Width="150"
-                Label="Cancel"
+                Label="取消"
                 MyBtnClickEvent="Cancel_MyBtnClickEvent"/>
             <c:CustomButton
                 HorizontalAlignment="Right"
                 CornerRadius="5"
                 Width="150"
-                Label="Continue"
+                Label="继续"
                 IsEnabled="{Binding IsSubmitEnabled}"
                 MyBtnClickEvent="Select_MyBtnClickEvent"/>
         </Grid>

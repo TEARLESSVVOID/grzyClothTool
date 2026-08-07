@@ -2,7 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:icons="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF"
-        Title="Project Setup"
+        Title="项目设置"
         Width="500"
         SizeToContent="Height"
         WindowStartupLocation="CenterOwner"
@@ -111,7 +111,7 @@
                    Margin="0,0,0,20"/>
         
         <StackPanel Grid.Row="1" Margin="0,0,0,20">
-            <TextBlock Text="Project Name"
+            <TextBlock Text="项目名称"
                        FontSize="13"
                        FontWeight="SemiBold"
                        Foreground="{DynamicResource Brush700}"
@@ -167,7 +167,7 @@
         </Border>
         
         <StackPanel Grid.Row="3">
-            <TextBlock Text="Project Type"
+            <TextBlock Text="项目类型"
                        FontSize="13"
                        FontWeight="SemiBold"
                        Foreground="{DynamicResource Brush700}"
@@ -179,11 +179,11 @@
                          GroupName="ProjectType"
                          AutomationProperties.Name="Self-contained">
                 <StackPanel>
-                    <TextBlock Text="Self-contained"
+                    <TextBlock Text="自包含"
                                FontSize="14"
                                FontWeight="SemiBold"
                                Foreground="{DynamicResource Brush950}"/>
-                    <TextBlock Text="Files are copied to project folder. Project can be moved or shared easily."
+                    <TextBlock Text="文件将复制到项目文件夹中。项目可以轻松移动或分享。"
                                FontSize="12"
                                Foreground="{DynamicResource Brush600}"
                                TextWrapping="Wrap"
@@ -197,11 +197,11 @@
                          GroupName="ProjectType"
                          AutomationProperties.Name="External">
                 <StackPanel>
-                    <TextBlock Text="External"
+                    <TextBlock Text="外部引用"
                                FontSize="14"
                                FontWeight="SemiBold"
                                Foreground="{DynamicResource Brush950}"/>
-                    <TextBlock Text="Files stay in original locations. Uses less disk space but not portable."
+                    <TextBlock Text="文件保留在原始位置。占用磁盘空间更少，但不可移植。"
                                FontSize="12"
                                Foreground="{DynamicResource Brush600}"
                                TextWrapping="Wrap"
@@ -225,7 +225,7 @@
                                    Foreground="#d97706"
                                    Margin="0,0,8,0"
                                    VerticalAlignment="Top"/>
-                <TextBlock Text="Moving or deleting original files will break the project."
+                <TextBlock Text="移动或删除原始文件将导致项目损坏。"
                            FontSize="12"
                            Foreground="#92400e"
                            TextWrapping="Wrap"
@@ -237,7 +237,7 @@
                     Orientation="Horizontal"
                     HorizontalAlignment="Right"
                     Margin="0,20,0,0">
-            <Button Content="Cancel"
+            <Button Content="取消"
                     Width="100"
                     Height="36"
                     Margin="0,0,12,0"

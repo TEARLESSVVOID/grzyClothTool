@@ -10,7 +10,7 @@ namespace grzyClothTool.Views
     {
         public event PropertyChangedEventHandler PropertyChanged;
 
-        private string _dialogTitle = "Create New Project";
+        private string _dialogTitle = "创建新项目";
         public string DialogTitle
         {
             get => _dialogTitle;
@@ -109,7 +109,7 @@ namespace grzyClothTool.Views
             var dialog = new ProjectSetupDialog
             {
                 Owner = owner,
-                DialogTitle = "Create New Project",
+                DialogTitle = "创建新项目",
                 ConfirmButtonText = "Create",
                 IsSelfContained = true,
                 ShowDrawableCount = false
@@ -125,7 +125,7 @@ namespace grzyClothTool.Views
             var dialog = new ProjectSetupDialog
             {
                 Owner = owner,
-                DialogTitle = "Open Existing Addon",
+                DialogTitle = "打开现有附加包",
                 ConfirmButtonText = "Open",
                 ProjectName = suggestedName,
                 IsSelfContained = false,

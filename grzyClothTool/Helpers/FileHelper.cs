@@ -367,7 +367,7 @@ public static class FileHelper
         }
         catch (Exception ex)
         {
-            MessageBox.Show($"An error occurred while trying to open the file location: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show($"尝试打开文件位置时出错：{ex.Message}", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 
@@ -529,7 +529,7 @@ public static class FileHelper
             _ => throw new ArgumentException($"Unsupported format: {format}", nameof(format))
         };
 
-        ProgressHelper.Start("Started exporting textures");
+        ProgressHelper.Start("开始导出贴图");
 
         int successfulExports = 0;
 
@@ -623,12 +623,12 @@ public static class FileHelper
         try
         {
             await Task.WhenAll(tasks);
-            ProgressHelper.Stop($"Exported {successfulExports} texture(s) in {{0}}", true);
+            ProgressHelper.Stop($"已导出 {successfulExports} 张贴图（耗时 {{0}}）", true);
         }
         catch (Exception ex)
         {
-            LogHelper.Log($"Texture export failed: {ex.Message}", LogType.Error);
-            ProgressHelper.Stop("Texture export failed", false);
+            LogHelper.Log($"贴图导出失败：{ex.Message}", LogType.Error);
+            ProgressHelper.Stop("贴图导出失败", false);
         }
     }
 
@@ -648,7 +648,7 @@ public static class FileHelper
             _ => throw new ArgumentException($"Unsupported format: {format}", nameof(format))
         };
 
-        ProgressHelper.Start("Started exporting embedded textures");
+        ProgressHelper.Start("开始导出内嵌贴图");
 
         int successfulExports = 0;
 
@@ -692,12 +692,12 @@ public static class FileHelper
                 }
             }
 
-            ProgressHelper.Stop($"Exported {successfulExports} embedded texture(s) in {{0}}", true);
+            ProgressHelper.Stop($"已导出 {successfulExports} 张内嵌贴图（耗时 {{0}}）", true);
         }
         catch (Exception ex)
         {
-            LogHelper.Log($"Embedded texture export failed: {ex.Message}", LogType.Error);
-            ProgressHelper.Stop("Embedded texture export failed", false);
+            LogHelper.Log($"内嵌贴图导出失败：{ex.Message}", LogType.Error);
+            ProgressHelper.Stop("内嵌贴图导出失败", false);
         }
     }
 
@@ -725,7 +725,7 @@ public static class FileHelper
     public static async Task SaveDrawablesAsync(List<GDrawable> drawables, string folderPath)
     {
         Directory.CreateDirectory(folderPath);
-        ProgressHelper.Start("Started exporting drawables");
+        ProgressHelper.Start("开始导出模型");
 
         int successfulExports = 0;
 
@@ -756,12 +756,12 @@ public static class FileHelper
         try
         {
             await Task.WhenAll(tasks);
-            ProgressHelper.Stop($"Exported {successfulExports} drawable(s) in {{0}}", true);
+            ProgressHelper.Stop($"已导出 {successfulExports} 个模型（耗时 {{0}}）", true);
         }
         catch (Exception ex)
         {
-            LogHelper.Log($"Drawable export failed: {ex.Message}", LogType.Error);
-            ProgressHelper.Stop("Drawable export failed", false);
+            LogHelper.Log($"模型导出失败：{ex.Message}", LogType.Error);
+            ProgressHelper.Stop("模型导出失败", false);
         }
     }
 }

@@ -28,23 +28,23 @@
             </Menu.ItemsPanel>
 
 
-            <MenuItem Header="_Project">
-                <MenuItem Header="_Back to home screen" Click="HomeScreen_Click" />
+            <MenuItem Header="项目(_P)">
+                <MenuItem Header="返回主界面(_B)" Click="HomeScreen_Click" />
                 <Separator />
-                <MenuItem Header="_Save" Click="Save_Click" InputGestureText="Ctrl+S" />
+                <MenuItem Header="保存(_S)" Click="Save_Click" InputGestureText="Ctrl+S" />
                 <Separator />
-                <MenuItem Header="_Open Addon" Click="OpenAddon_Click" 
-                          ToolTip="Open addon files (replaces current project)" />
-                <MenuItem Header="_Add Addon" Click="AddAddon_Click" 
-                          ToolTip="Add addon files to current project" />
+                <MenuItem Header="打开附加包(_O)" Click="OpenAddon_Click" 
+                          ToolTip="打开附加包文件（将替换当前项目）" />
+                <MenuItem Header="添加附加包(_A)" Click="AddAddon_Click" 
+                          ToolTip="将附加包文件添加到当前项目" />
                 <Separator />
-                <MenuItem Header="_Import Project" Click="ImportProject_Click" />
-                <MenuItem Header="_Export Project" Click="ExportProject_Click" />
+                <MenuItem Header="导入项目(_I)" Click="ImportProject_Click" />
+                <MenuItem Header="导出项目(_E)" Click="ExportProject_Click" />
             </MenuItem>
-            <MenuItem Header="_Settings" Tag="Settings" Click="Navigation_Click" />
-            <MenuItem Header="_View" Tag="View">
-                <MenuItem Header="_Logs" Tag="Logs" Click="LogsOpen_Click" />
-                <MenuItem Header="_Duplicate Inspector" Tag="DuplicateInspector" Click="DuplicateInspector_Click" />
+            <MenuItem Header="设置(_S)" Tag="Settings" Click="Navigation_Click" />
+            <MenuItem Header="视图(_V)" Tag="View">
+                <MenuItem Header="日志(_L)" Tag="Logs" Click="LogsOpen_Click" />
+                <MenuItem Header="重复检查器(_D)" Tag="DuplicateInspector" Click="DuplicateInspector_Click" />
             </MenuItem>
 
             <MenuItem Header="" IsEnabled="False">
@@ -82,10 +82,10 @@
                 <Hyperlink NavigateUri="{x:Static constants:GlobalConstants.DISCORD_INVITE_URL}" RequestNavigate="Hyperlink_RequestNavigate">Discord</Hyperlink>
             </StatusBarItem>
             <StatusBarItem Grid.Column="2" HorizontalAlignment="Right" Padding="5,0,10,2">
-                <Hyperlink NavigateUri="https://github.com/grzybeek/grzyClothTool" RequestNavigate="Hyperlink_RequestNavigate">Source code</Hyperlink>
+                <Hyperlink NavigateUri="https://github.com/grzybeek/grzyClothTool" RequestNavigate="Hyperlink_RequestNavigate">源码</Hyperlink>
             </StatusBarItem>
             <StatusBarItem Grid.Column="3" HorizontalAlignment="Right" Padding="5,0,10,2">
-                <Hyperlink NavigateUri="https://patreon.com/grzybeek" RequestNavigate="Hyperlink_RequestNavigate">Support me!</Hyperlink>
+                <Hyperlink NavigateUri="https://patreon.com/grzybeek" RequestNavigate="Hyperlink_RequestNavigate">支持我！</Hyperlink>
             </StatusBarItem>
 
             <StatusBarItem Grid.ColumnSpan="4" Padding="0" VerticalAlignment="Bottom">
@@ -110,7 +110,7 @@
                         <ad:LayoutAnchorable
                             x:Name="PreviewAnchorable"
                             ContentId="PreviewAnchorable"
-                            Title="3D Preview"
+                            Title="3D 预览"
                             CanClose="True"
                             CanHide="True"
                             CanFloat="True"

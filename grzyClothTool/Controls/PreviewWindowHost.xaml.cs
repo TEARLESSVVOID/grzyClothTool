@@ -65,7 +65,7 @@ namespace grzyClothTool.Controls
                 return false;
             }
 
-            LogHelper.Log($"3D Preview unavailable: {CWHelper.GetGTAFolderInvalidReason()}. Set your GTA V folder in Settings to enable the preview.", Views.LogType.Warning);
+            LogHelper.Log($"3D 预览不可用：{CWHelper.GetGTAFolderInvalidReason()}。请在设置中配置 GTA V 文件夹以启用预览。", Views.LogType.Warning);
             if (PlaceholderText != null)
             {
                 PlaceholderText.Text = "3D Preview unavailable - set a valid GTA V path in Settings";
@@ -118,14 +118,14 @@ namespace grzyClothTool.Controls
             }
             catch (Exception ex)
             {
-                var errorMsg = $"3D Preview initialization failed: {ex.Message}";
+                var errorMsg = $"3D 预览初始化失败：{ex.Message}";
                 LogHelper.Log(errorMsg, Views.LogType.Error);
-                ErrorLogHelper.LogError("3D Preview initialization failed", ex);
+                ErrorLogHelper.LogError("3D 预览初始化失败", ex);
                 
                 bool isGtaError = ex.Message.Contains("GTA") || ex.Message.Contains("DLC") || ex.Message.Contains("corrupted");
                 PlaceholderText.Text = isGtaError 
-                    ? "3D Preview unavailable (GTA V installation issue - see log)" 
-                    : "3D Preview unavailable (GPU/Graphics error - see log)";
+                    ? "3D 预览不可用（GTA V 安装问题 - 请查看日志）" 
+                    : "3D 预览不可用（GPU/显卡错误 - 请查看日志）";
                 
                 SettingsHelper.Preview3DAvailable = false;
                 Preview3DAvailabilityChanged?.Invoke(this, EventArgs.Empty);
@@ -156,9 +156,9 @@ namespace grzyClothTool.Controls
             }
             catch (Exception ex)
             {
-                var errorMsg = $"3D Preview background initialization failed: {ex.Message}";
+                var errorMsg = $"3D 预览后台初始化失败：{ex.Message}";
                 LogHelper.Log(errorMsg, Views.LogType.Error);
-                ErrorLogHelper.LogError("3D Preview background initialization failed", ex);
+                ErrorLogHelper.LogError("3D 预览后台初始化失败", ex);
                 SettingsHelper.Preview3DAvailable = false;
                 Preview3DAvailabilityChanged?.Invoke(this, EventArgs.Empty);
             }
@@ -207,7 +207,7 @@ namespace grzyClothTool.Controls
                 }
                 catch (Exception ex)
                 {
-                    LogHelper.Log($"Error closing preview: {ex.Message}", Views.LogType.Error);
+                    LogHelper.Log($"关闭预览时出错：{ex.Message}", Views.LogType.Error);
 
                     _customPedsForm = null;
                     _isInitialized = false;
@@ -297,7 +297,7 @@ namespace grzyClothTool.Controls
                 if (_pendingPreviewUpdateAttempts >= MaxPendingPreviewUpdateAttempts)
                 {
                     _pendingPreviewUpdateTimer.Stop();
-                    LogHelper.Log("3D Preview did not finish loading in time; selected drawable update was skipped.", Views.LogType.Warning);
+                    LogHelper.Log("3D 预览未及时完成加载；已跳过选中模型的更新。", Views.LogType.Warning);
                 }
                 return;
             }
@@ -382,7 +382,7 @@ namespace grzyClothTool.Controls
                     catch (Exception ex)
                     {
                         RemoveLoadedDrawable(drawable.Name);
-                        LogHelper.Log($"Skipped drawable '{drawable.Name}' in 3D preview: {ex.Message}", Views.LogType.Warning);
+                        LogHelper.Log($"3D 预览中已跳过模型'{drawable.Name}'：{ex.Message}", Views.LogType.Warning);
                         continue;
                     }
 
@@ -403,7 +403,7 @@ namespace grzyClothTool.Controls
                     catch (Exception ex)
                     {
                         ytd = null;
-                        LogHelper.Log($"Could not load texture for '{drawable.Name}' in 3D preview; it will show untextured: {ex.Message}", Views.LogType.Warning);
+                        LogHelper.Log($"3D 预览中无法加载模型'{drawable.Name}'的贴图，将以无贴图显示：{ex.Message}", Views.LogType.Warning);
                     }
 
                    
@@ -429,7 +429,7 @@ namespace grzyClothTool.Controls
                     catch (Exception ex)
                     {
                         RemoveLoadedDrawable(drawable.Name);
-                        LogHelper.Log($"Skipped drawable '{drawable.Name}' in 3D preview: {ex.Message}", Views.LogType.Warning);
+                        LogHelper.Log($"3D 预览中已跳过模型'{drawable.Name}'：{ex.Message}", Views.LogType.Warning);
                         continue;
                     }
                 }
@@ -462,8 +462,8 @@ namespace grzyClothTool.Controls
 
         private void HandlePreviewError(string context, Exception ex)
         {
-            ErrorLogHelper.LogError($"3D Preview error - {context}: {ex.Message}", ex);
-            LogHelper.Log($"3D Preview error: {context}", Views.LogType.Warning);
+            ErrorLogHelper.LogError($"3D 预览错误 - {context}：{ex.Message}", ex);
+            LogHelper.Log($"3D 预览错误：{context}", Views.LogType.Warning);
             
             // Disable the preview if it's having issues
             try

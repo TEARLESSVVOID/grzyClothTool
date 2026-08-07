@@ -69,8 +69,8 @@ namespace grzyClothTool.Views
             DuplicateGroupsControl.ItemsSource = null;
             DuplicateGroupsControl.ItemsSource = _groups;
             SubtitleText.Text = _groups.Count == 0 
-                ? "No duplicates found" 
-                : $"Found {_groups.Count} duplicate group{(_groups.Count > 1 ? "s" : "")}";
+                ? "未找到重复项" 
+                : $"发现 {_groups.Count} 个重复分组";
             DeleteAllDuplicatesButton.IsEnabled = _groups.Any(g => g.Items.Count > 1);
         }
 
@@ -84,8 +84,8 @@ namespace grzyClothTool.Views
             var group = new DuplicateGroupViewModel
             {
                 GroupId = hash,
-                GroupTitle = $"Drawable: {firstDrawable.Name}",
-                GroupDescription = $"{duplicates.Count} identical drawables",
+                GroupTitle = $"模型：{firstDrawable.Name}",
+                GroupDescription = $"{duplicates.Count} 个相同模型",
                 GroupColor = new SolidColorBrush((Color)ColorConverter.ConvertFromString(firstDrawable.DuplicateInfo.DuplicateColor)),
                 Count = duplicates.Count,
                 Items = []
@@ -125,17 +125,17 @@ namespace grzyClothTool.Views
         private static string GetDrawableLocation(GDrawable drawable)
         {
             if (MainWindow.AddonManager?.Addons == null)
-                return "Unknown";
+                return "未知";
 
             for (int i = 0; i < MainWindow.AddonManager.Addons.Count; i++)
             {
                 if (MainWindow.AddonManager.Addons[i].Drawables.Contains(drawable))
                 {
-                    return $"Addon {i + 1}";
+                    return $"附加包 {i + 1}";
                 }
             }
 
-            return "Unknown";
+            return "未知";
         }
 
         private void OpenItem_Click(object sender, RoutedEventArgs e)
@@ -184,7 +184,7 @@ namespace grzyClothTool.Views
             }
             catch (Exception ex)
             {
-                LogHelper.Log($"Error scrolling drawable into view: {ex.Message}", Views.LogType.Warning);
+                LogHelper.Log($"滚动模型到视图中出错：{ex.Message}", Views.LogType.Warning);
             }
         }
 
@@ -216,8 +216,8 @@ namespace grzyClothTool.Views
             if (sender is System.Windows.Controls.Button button && button.Tag is DuplicateItemViewModel vm)
             {
                 var result = Controls.CustomMessageBox.Show(
-                    $"Are you sure you want to delete '{vm.Name}'?",
-                    "Confirm Delete",
+                    $"确定要删除'{vm.Name}'吗？",
+                    "确认删除",
                     Controls.CustomMessageBox.CustomMessageBoxButtons.OKCancel,
                     Controls.CustomMessageBox.CustomMessageBoxIcon.Warning);
 
@@ -229,8 +229,8 @@ namespace grzyClothTool.Views
                     if (_groups.Count == 0)
                     {
                         Controls.CustomMessageBox.Show(
-                            "All duplicates have been resolved!",
-                            "Success",
+                            "所有重复项已解决！",
+                            "成功",
                             Controls.CustomMessageBox.CustomMessageBoxButtons.OKOnly,
                             Controls.CustomMessageBox.CustomMessageBoxIcon.Information);
                         Close();
@@ -247,8 +247,8 @@ namespace grzyClothTool.Views
                     return;
 
                 var result = Controls.CustomMessageBox.Show(
-                    $"This will delete {group.Items.Count - 1} duplicate items from this group, keeping only the first one.\n\nAre you sure?",
-                    "Confirm Bulk Delete",
+                    $"这将从此分组中删除 {group.Items.Count - 1} 个重复项，仅保留第一个。\n\n确定吗？",
+                    "确认批量删除",
                     Controls.CustomMessageBox.CustomMessageBoxButtons.OKCancel,
                     Controls.CustomMessageBox.CustomMessageBoxIcon.Warning);
 
@@ -267,8 +267,8 @@ namespace grzyClothTool.Views
                     if (_groups.Count == 0)
                     {
                         Controls.CustomMessageBox.Show(
-                            $"Deleted {itemsToDelete.Count} duplicate items!\n\nAll duplicates have been resolved!",
-                            "Success",
+                            $"已删除 {itemsToDelete.Count} 个重复项！\n\n所有重复项已解决！",
+                            "成功",
                             Controls.CustomMessageBox.CustomMessageBoxButtons.OKOnly,
                             Controls.CustomMessageBox.CustomMessageBoxIcon.Information);
                         Close();
@@ -276,8 +276,8 @@ namespace grzyClothTool.Views
                     else
                     {
                         Controls.CustomMessageBox.Show(
-                            $"Deleted {itemsToDelete.Count} duplicate items!",
-                            "Success",
+                            $"已删除 {itemsToDelete.Count} 个重复项！",
+                            "成功",
                             Controls.CustomMessageBox.CustomMessageBoxButtons.OKOnly,
                             Controls.CustomMessageBox.CustomMessageBoxIcon.Information);
                     }
@@ -298,8 +298,8 @@ namespace grzyClothTool.Views
             }
 
             var result = Controls.CustomMessageBox.Show(
-                $"This will delete {itemsToDelete.Count} duplicate item{(itemsToDelete.Count == 1 ? "" : "s")} across {_groups.Count} duplicate group{(_groups.Count == 1 ? "" : "s")}, keeping the first item in each group.\n\nAre you sure?",
-                "Confirm Delete All Duplicates",
+                $"这将删除 {_groups.Count} 个重复分组中的 {itemsToDelete.Count} 个重复项，每个分组仅保留第一个。\n\n确定吗？",
+                "确认删除全部重复项",
                 Controls.CustomMessageBox.CustomMessageBoxButtons.OKCancel,
                 Controls.CustomMessageBox.CustomMessageBoxIcon.Warning);
 
@@ -315,8 +315,8 @@ namespace grzyClothTool.Views
             if (_groups.Count == 0)
             {
                 Controls.CustomMessageBox.Show(
-                    $"Deleted {itemsToDelete.Count} duplicate item{(itemsToDelete.Count == 1 ? "" : "s")}!\n\nAll duplicates have been resolved!",
-                    "Success",
+                    $"已删除 {itemsToDelete.Count} 个重复项！\n\n所有重复项已解决！",
+                    "成功",
                     Controls.CustomMessageBox.CustomMessageBoxButtons.OKOnly,
                     Controls.CustomMessageBox.CustomMessageBoxIcon.Information);
                 Close();
@@ -324,8 +324,8 @@ namespace grzyClothTool.Views
             else
             {
                 Controls.CustomMessageBox.Show(
-                    $"Deleted {itemsToDelete.Count} duplicate item{(itemsToDelete.Count == 1 ? "" : "s")}!",
-                    "Success",
+                    $"已删除 {itemsToDelete.Count} 个重复项！",
+                    "成功",
                     Controls.CustomMessageBox.CustomMessageBoxButtons.OKOnly,
                     Controls.CustomMessageBox.CustomMessageBoxIcon.Information);
             }

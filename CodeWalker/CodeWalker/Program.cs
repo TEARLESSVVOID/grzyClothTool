@@ -25,7 +25,7 @@ namespace CodeWalker
             // Always check the GTA folder first thing
             if (!GTAFolder.UpdateGTAFolder(Properties.Settings.Default.RememberGTAFolder))
             {
-                MessageBox.Show("Could not load CodeWalker because no valid GTA 5 folder was selected. CodeWalker will now exit.", "GTA 5 Folder Not Found", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+                MessageBox.Show("无法加载 CodeWalker，因为没有选择有效的 GTA 5 文件夹。CodeWalker 即将退出。", "未找到 GTA 5 文件夹", MessageBoxButtons.OK, MessageBoxIcon.Stop);
                 return;
             }
 #if !DEBUG
@@ -36,7 +36,7 @@ namespace CodeWalker
             }
             catch (Exception ex)
             {
-                MessageBox.Show("An unexpected error was encountered!\n" + ex.ToString());
+                MessageBox.Show("遇到了意外错误！\n" + ex.ToString());
                 //this can happen if folder wasn't chosen, or in some other catastrophic error. meh.
             }
 #endif

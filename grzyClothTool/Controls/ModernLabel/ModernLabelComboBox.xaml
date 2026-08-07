@@ -272,7 +272,7 @@
                 Background="Transparent"
                 BorderThickness="0"
                 Cursor="Hand"
-                ToolTip="Clear Group"
+                ToolTip="清除分组"
                 Visibility="Collapsed"
                 Click="ClearButton_Click">
             <Button.Style>

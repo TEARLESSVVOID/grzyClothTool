@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
@@ -213,7 +213,7 @@ namespace CodeWalker
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error loading shaders!\n" + ex.ToString());
+                MessageBox.Show("加载着色器失败！\n" + ex.ToString());
                 return;
             }
 
@@ -327,7 +327,7 @@ namespace CodeWalker
             catch (Exception ex)
             {
                 pauserendering = true;
-                UpdateStatus($"Rendering error - preview paused");
+                UpdateStatus($"渲染错误 - 预览已暂停");
                 LogError($"3D Preview rendering crashed: {ex.Message}");
             }
         }
@@ -562,7 +562,7 @@ namespace CodeWalker
                 //main content loading thread.
                 running = true;
 
-                UpdateStatus("Scanning...");
+                UpdateStatus("正在扫描...");
 
                 try
                 {
@@ -570,7 +570,7 @@ namespace CodeWalker
                 }
                 catch
                 {
-                    MessageBox.Show("Keys not found! This shouldn't happen.");
+                    MessageBox.Show("未找到按键！这不应该发生。");
                     running = false;
                     return;
                 }
@@ -591,7 +591,7 @@ namespace CodeWalker
                 {
                     LogError("Failed to initialize game file cache: " + ex.Message);
                     LogError("GTA V installation may be corrupted or incomplete. 3D Preview disabled.");
-                    UpdateStatus("Error: GTA V files not found or corrupted. 3D Preview unavailable.");
+                    UpdateStatus("错误：未找到 GTA V 文件或文件已损坏。3D 预览不可用。");
                     running = false;
                     return;
                 }
@@ -658,46 +658,46 @@ namespace CodeWalker
         {
             try
             {
-                UpdateStatus("Loading timecycles...");
+                UpdateStatus("正在加载时段循环...");
                 timecycle.Init(GameFileCache, UpdateStatus);
                 timecycle.SetTime(Renderer.timeofday);
             }
             catch (Exception ex)
             {
-                UpdateStatus("Warning: Timecycle loading failed");
+                UpdateStatus("警告：时段循环加载失败");
                 LogError($"Timecycle init error: {ex.Message}");
             }
 
             try
             {
-                UpdateStatus("Loading materials...");
+                UpdateStatus("正在加载材质...");
                 BoundsMaterialTypes.Init(GameFileCache);
             }
             catch (Exception ex)
             {
-                UpdateStatus("Warning: Materials loading failed");
+                UpdateStatus("警告：材质加载失败");
                 LogError($"Materials init error: {ex.Message}");
             }
 
             try
             {
-                UpdateStatus("Loading weather...");
+                UpdateStatus("正在加载天气...");
                 weather.Init(GameFileCache, UpdateStatus, timecycle);
             }
             catch (Exception ex)
             {
-                UpdateStatus("Warning: Weather loading failed");
+                UpdateStatus("警告：天气加载失败");
                 LogError($"Weather init error: {ex.Message}");
             }
 
             try
             {
-                UpdateStatus("Loading clouds...");
+                UpdateStatus("正在加载云层...");
                 clouds.Init(GameFileCache, UpdateStatus, weather);
             }
             catch (Exception ex)
             {
-                UpdateStatus("Warning: Clouds loading failed");
+                UpdateStatus("警告：云层加载失败");
                 LogError($"Clouds init error: {ex.Message}");
             }
 
@@ -794,10 +794,10 @@ namespace CodeWalker
                 }
             }
 
-            AddDrawableModelsTreeNodes(drawable.DrawableModels?.High, "High Detail", true, dnode, tnode);
-            AddDrawableModelsTreeNodes(drawable.DrawableModels?.Med, "Medium Detail", false, dnode, tnode);
-            AddDrawableModelsTreeNodes(drawable.DrawableModels?.Low, "Low Detail", false, dnode, tnode);
-            AddDrawableModelsTreeNodes(drawable.DrawableModels?.VLow, "Very Low Detail", false, dnode, tnode);
+            AddDrawableModelsTreeNodes(drawable.DrawableModels?.High, "高细节", true, dnode, tnode);
+            AddDrawableModelsTreeNodes(drawable.DrawableModels?.Med, "中细节", false, dnode, tnode);
+            AddDrawableModelsTreeNodes(drawable.DrawableModels?.Low, "低细节", false, dnode, tnode);
+            AddDrawableModelsTreeNodes(drawable.DrawableModels?.VLow, "极低细节", false, dnode, tnode);
 
         }
         private void AddDrawableModelsTreeNodes(DrawableModel[] models, string prefix, bool check, TreeNode parentDrawableNode = null, TreeNode parentTextureNode = null)
@@ -1585,41 +1585,41 @@ namespace CodeWalker
             switch (RenderModeComboBox.Text)
             {
                 default:
-                case "Default":
+                case "默认":
                     Renderer.shaders.RenderMode = WorldRenderMode.Default;
                     break;
-                case "Single texture":
+                case "单贴图":
                     Renderer.shaders.RenderMode = WorldRenderMode.SingleTexture;
                     TextureSamplerComboBox.Enabled = true;
                     TextureCoordsComboBox.Enabled = true;
                     break;
-                case "Vertex normals":
+                case "顶点法线":
                     Renderer.shaders.RenderMode = WorldRenderMode.VertexNormals;
                     break;
-                case "Vertex tangents":
+                case "顶点切线":
                     Renderer.shaders.RenderMode = WorldRenderMode.VertexTangents;
                     break;
-                case "Vertex colour 1":
+                case "顶点颜色 1":
                     Renderer.shaders.RenderMode = WorldRenderMode.VertexColour;
                     Renderer.shaders.RenderVertexColourIndex = 1;
                     break;
-                case "Vertex colour 2":
+                case "顶点颜色 2":
                     Renderer.shaders.RenderMode = WorldRenderMode.VertexColour;
                     Renderer.shaders.RenderVertexColourIndex = 2;
                     break;
-                case "Vertex colour 3":
+                case "顶点颜色 3":
                     Renderer.shaders.RenderMode = WorldRenderMode.VertexColour;
                     Renderer.shaders.RenderVertexColourIndex = 3;
                     break;
-                case "Texture coord 1":
+                case "贴图坐标 1":
                     Renderer.shaders.RenderMode = WorldRenderMode.TextureCoord;
                     Renderer.shaders.RenderTextureCoordIndex = 1;
                     break;
-                case "Texture coord 2":
+                case "贴图坐标 2":
                     Renderer.shaders.RenderMode = WorldRenderMode.TextureCoord;
                     Renderer.shaders.RenderTextureCoordIndex = 2;
                     break;
-                case "Texture coord 3":
+                case "贴图坐标 3":
                     Renderer.shaders.RenderMode = WorldRenderMode.TextureCoord;
                     Renderer.shaders.RenderTextureCoordIndex = 3;
                     break;
@@ -1639,13 +1639,13 @@ namespace CodeWalker
             switch (TextureCoordsComboBox.Text)
             {
                 default:
-                case "Texture coord 1":
+                case "贴图坐标 1":
                     Renderer.shaders.RenderTextureSamplerCoord = 1;
                     break;
-                case "Texture coord 2":
+                case "贴图坐标 2":
                     Renderer.shaders.RenderTextureSamplerCoord = 2;
                     break;
-                case "Texture coord 3":
+                case "贴图坐标 3":
                     Renderer.shaders.RenderTextureSamplerCoord = 3;
                     break;
             }
@@ -1801,7 +1801,7 @@ namespace CodeWalker
                 }
             }
 
-            liveTxtButton.Text = Renderer.LiveTextureEnabled ? "Disable" : "Enable";
+            liveTxtButton.Text = Renderer.LiveTextureEnabled ? "禁用" : "启用";
             diffuseRadio.Enabled = !Renderer.LiveTextureEnabled;
             normalRadio.Enabled = !Renderer.LiveTextureEnabled;
             specularRadio.Enabled = !Renderer.LiveTextureEnabled;
@@ -1814,13 +1814,13 @@ namespace CodeWalker
             {
                 switch (radioButton.Text)
                 {
-                    case "Diffuse":
+                    case "漫反射":
                         Renderer.LiveTextureSelectedMode = LiveTextureMode.Diffuse;
                         break;
-                    case "Normal":
+                    case "法线":
                         Renderer.LiveTextureSelectedMode = LiveTextureMode.Normal;
                         break;
-                    case "Specular":
+                    case "高光":
                         Renderer.LiveTextureSelectedMode = LiveTextureMode.Specular;
                         break;
                 }
@@ -1976,8 +1976,8 @@ namespace CodeWalker
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error copying animation file:\n{ex.Message}",
-                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"复制动画文件失败：\n{ex.Message}",
+                    "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return sourceFilePath;
             }
         }
@@ -2263,7 +2263,7 @@ namespace CodeWalker
             using (OpenFileDialog ofd = new OpenFileDialog())
             {
                 ofd.Filter = "YCD Files (*.ycd)|*.ycd|All Files (*.*)|*.*";
-                ofd.Title = "Select Animation File";
+                ofd.Title = "选择动画文件";
                 ofd.Multiselect = true;
 
                 if (ofd.ShowDialog() != DialogResult.OK)
@@ -2275,7 +2275,7 @@ namespace CodeWalker
 
                     if (CustomAnimations.ContainsKey(fileName))
                     {
-                        UpdateStatus($"Animation already loaded: {fileName}");
+                        UpdateStatus($"动画已加载：{fileName}");
                         continue;
                     }
 
@@ -2299,17 +2299,17 @@ namespace CodeWalker
                             CustomAnimComboBox.Items.Add(fileName);
                             CustomAnimComboBox.Refresh();
 
-                            UpdateStatus($"Loaded custom animation: {fileName}  ({ycd.ClipMapEntries.Length} clips)");
+                            UpdateStatus($"已加载自定义动画：{fileName}（{ycd.ClipMapEntries.Length} 个片段）");
                         }
                         else
                         {
-                            MessageBox.Show($"Invalid animation file: {fileName}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            MessageBox.Show($"无效的动画文件：{fileName}", "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         }
                     }
                     catch (Exception ex)
                     {
-                        MessageBox.Show($"Error loading file {fileName}:\n{ex.Message}",
-                            "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show($"加载文件 {fileName} 失败：\n{ex.Message}",
+                            "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                 }
             }

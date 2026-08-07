@@ -171,7 +171,7 @@ namespace grzyClothTool.Views
             if (string.IsNullOrEmpty(BuildPath))
             {
                 IsWarningVisible = true;
-                WarningMessage = "Build path could not be determined. Please check your project settings.";
+                WarningMessage = "无法确定生成路径。请检查你的项目设置。";
                 CanBuild = false;
                 return;
             }
@@ -180,7 +180,7 @@ namespace grzyClothTool.Views
             if (allDrawablesCount == 0)
             {
                 IsWarningVisible = true;
-                WarningMessage = "No drawables found. Add drawables to be able to build resource.";
+                WarningMessage = "未找到模型。请添加模型后再生成资源。";
                 CanBuild = false;
                 return;
             }
@@ -228,7 +228,7 @@ namespace grzyClothTool.Views
 
             if (string.IsNullOrEmpty(ProjectName) || string.IsNullOrEmpty(BuildPath))
             {
-                CustomMessageBox.Show("Please fill in all fields. Make sure a project is loaded.", "Error", CustomMessageBoxButtons.OKOnly);
+                CustomMessageBox.Show("请填写所有字段。请确保已加载项目。", "错误", CustomMessageBoxButtons.OKOnly);
                 return;
             }
 
@@ -258,13 +258,13 @@ namespace grzyClothTool.Views
                 await Task.Run(() => BuildResource(buildHelper)); // moved out of ui thread, so users don't think tool stopped responding
 
                 timer.Stop();
-                CustomMessageBox.Show($"Build done, elapsed time: {timer.Elapsed}", "Build done", CustomMessageBoxButtons.OpenFolder, BuildPath);
-                LogHelper.Log($"Build done, elapsed time: {timer.Elapsed}");
+                CustomMessageBox.Show($"生成完成，耗时：{timer.Elapsed}", "生成完成", CustomMessageBoxButtons.OpenFolder, BuildPath);
+                LogHelper.Log($"生成完成，耗时：{timer.Elapsed}");
             }
             catch (Exception ex)
             {
-                LogHelper.Log($"Build failed: {ex}", LogType.Error);
-                CustomMessageBox.Show($"Build failed:\n\n{ex}", "Error", CustomMessageBoxButtons.OKOnly, CustomMessageBoxIcon.Error);
+                LogHelper.Log($"生成失败：{ex}", LogType.Error);
+                CustomMessageBox.Show($"生成失败：\n\n{ex}", "错误", CustomMessageBoxButtons.OKOnly, CustomMessageBoxIcon.Error);
             }
             finally
             {
@@ -288,7 +288,7 @@ namespace grzyClothTool.Views
                 {
                     "FiveM" => BuildResourceType.FiveM,
                     "AltV" => BuildResourceType.AltV,
-                    "Singleplayer" => BuildResourceType.Singleplayer,
+                    "单人模式" => BuildResourceType.Singleplayer,
                     _ => throw new NotImplementedException()
                 };
 
@@ -312,19 +312,19 @@ namespace grzyClothTool.Views
 
             if (string.IsNullOrEmpty(ProjectName))
             {
-                result = "Project name cannot be empty";
+                result = "项目名称不能为空";
             }
             else if (ProjectName.Length < 3)
             {
-                result = "Project name must be at least 3 characters long";
+                result = "项目名称至少需要 3 个字符";
             }
             else if (ProjectName.Length > 50)
             {
-                result = "Project name cannot be longer than 50 characters";
+                result = "项目名称不能超过 50 个字符";
             }
             else if (!Regex.IsMatch(ProjectName, @"^[a-z0-9_]+$"))
             {
-                result = "Project name can only contain lowercase letters, numbers, and underscores";
+                result = "项目名称只能包含小写字母、数字和下划线";
             }
 
             return result;

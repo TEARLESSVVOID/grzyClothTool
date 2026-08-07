@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -22,19 +22,19 @@ namespace CodeWalker
 
             if(string.IsNullOrWhiteSpace(folder))
             {
-                failReason = "No folder specified";
+                failReason = "未指定文件夹";
                 return false;
             }
 
             if(!Directory.Exists(folder))
             {
-                failReason = $"Folder \"{folder}\" does not exist";
+                failReason = $"文件夹 \"{folder}\" 不存在";
                 return false;
             }
 
             if(!File.Exists(folder + @"\gta5.exe"))
             {
-                failReason = $"GTA5.exe not found in folder \"{folder}\"";
+                failReason = $"在文件夹 \"{folder}\" 中未找到 GTA5.exe";
                 return false;
             }
 
@@ -74,12 +74,12 @@ namespace CodeWalker
                 SetGTAFolder(folder);
                 if(folder != origFolder)
                 {
-                    MessageBox.Show($"Successfully changed GTA Folder to \"{folder}\"", "Set GTA Folder", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show($"已成功将 GTA 文件夹更改为 \"{folder}\"", "设置 GTA 文件夹", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 return true;
             } else
             {
-                var tryAgain = MessageBox.Show($"Folder \"{folder}\" is not a valid GTA folder:\n\n{failReason}\n\nDo you want to try choosing a different folder?", "Unable to set GTA Folder", MessageBoxButtons.RetryCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
+                var tryAgain = MessageBox.Show($"文件夹 \"{folder}\" 不是有效的 GTA 文件夹：\n\n{failReason}\n\n是否要尝试选择其他文件夹？", "无法设置 GTA 文件夹", MessageBoxButtons.RetryCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
                 if(tryAgain == DialogResult.Retry)
                 {
                     return UpdateGTAFolder(false);
@@ -111,7 +111,7 @@ namespace CodeWalker
 
             if(ValidateGTAFolder(CurrentGTAFolder))
             {
-                matches.Add("Current CodeWalker Folder", CurrentGTAFolder);
+                matches.Add("当前 CodeWalker 文件夹", CurrentGTAFolder);
             }
 
             RegistryKey baseKey32 = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry32);
@@ -131,7 +131,7 @@ namespace CodeWalker
 
             if(ValidateGTAFolder(retailPathValue))
             {
-                matches.Add("Retail", retailPathValue);
+                matches.Add("零售版", retailPathValue);
             }
 
             if(ValidateGTAFolder(oivPathValue))

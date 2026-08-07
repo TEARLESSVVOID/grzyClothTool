@@ -82,15 +82,15 @@ namespace grzyClothTool.Views
         public bool ShowNoRecentProjects => RecentlyOpened == null || RecentlyOpened.Count == 0;
 
         private readonly List<string> didYouKnowStrings = [
-            "You can open any existing addon and it will load all properties such as heels or hats.",
-            "You can export an existing project when you are not finished and later import it to continue working on it.",
-            "There is switch to enable dark theme in the settings.",
-            "There is 'live texture' feature in 3d preview? It allows you to see how your texture looks on the model in real time, even after changes.",
-            "You can click SHIFT + DEL to instantly delete a selected drawable, without popup.",
-            "You can click CTRL + DEL to instantly replace a selected drawable with reserved drawable.",
-            "You can reserve your drawables and later change it to real model.",
-            "Supporting me with monthly patreon will speed up the development of the tool!",
-            "You can hover over warning icon to see what is wrong with your drawable or texture.",
+            "你可以打开任意现有附加包，它会加载所有属性，如高跟鞋或帽子。",
+            "你可以导出未完成的项目，之后导入它继续工作。",
+            "在设置中可以切换深色主题。",
+            "3D 预览中有'实时贴图'功能？它可以让你实时查看贴图在模型上的效果，即使是修改之后。",
+            "按 SHIFT + DEL 可以立即删除选中的模型，不会弹出确认框。",
+            "按 CTRL + DEL 可以立即将选中的模型替换为保留模型。",
+            "你可以先预留模型槽位，之后再替换为真实模型。",
+            "每月在 Patreon 上支持我可以加速工具的开发！",
+            "你可以悬停在警告图标上查看你的模型或贴图有什么问题。",
         ];
 
         public string RandomDidYouKnow => didYouKnowStrings[new Random().Next(0, didYouKnowStrings.Count)];
@@ -104,13 +104,13 @@ namespace grzyClothTool.Views
                 new ToolInfo
                 {
                     Name = "grzyOptimizer",
-                    Description = "Optimize YDD models, reduce polygon and vertex count while maintaining visual quality.",
+                    Description = "优化 YDD 模型，在保持视觉效果的同时减少多边形和顶点数量。",
                     Url = GlobalConstants.GRZY_TOOLS_URL
                 },
                 new ToolInfo
                 {
                     Name = "grzyTattooTool",
-                    Description = "Create and edit tattoos with preview and quick addon resource generation for FiveM.",
+                    Description = "创建和编辑纹身，支持预览并为 FiveM 快速生成附加包资源。",
                     Url = GlobalConstants.GRZY_TOOLS_URL
                 }
             ];
@@ -141,7 +141,7 @@ namespace grzyClothTool.Views
             } 
             catch
             {
-                PatreonList = ["Failed to fetch patreons"];
+                PatreonList = ["无法获取赞助者列表"];
             }
 
             try
@@ -150,8 +150,8 @@ namespace grzyClothTool.Views
             }
             catch
             {
-                LatestVersion = "Unable to fetch version";
-                ChangelogHighlights = ["Failed to load changelog highlights"];
+                LatestVersion = "无法获取版本信息";
+                ChangelogHighlights = ["无法加载更新日志要点"];
             }
         }
 
@@ -198,7 +198,7 @@ namespace grzyClothTool.Views
         private static List<string> ParseChangelogHighlights(string changelogBody)
         {
             if (string.IsNullOrWhiteSpace(changelogBody))
-                return ["No changelog available"];
+                return ["暂无更新日志"];
 
             var highlights = new List<string>();
             var lines = changelogBody.Split(['\r', '\n'], StringSplitOptions.None);
@@ -238,7 +238,7 @@ namespace grzyClothTool.Views
                 }
             }
 
-            return highlights.Count > 0 ? highlights : ["See full changelog for details"];
+            return highlights.Count > 0 ? highlights : ["查看完整更新日志了解详情"];
         }
 
         private void ViewChangelog_Click(object sender, RoutedEventArgs e)
@@ -253,7 +253,7 @@ namespace grzyClothTool.Views
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Failed to open changelog: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"无法打开更新日志：{ex.Message}", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -269,7 +269,7 @@ namespace grzyClothTool.Views
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Failed to open website: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"无法打开网站：{ex.Message}", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -287,7 +287,7 @@ namespace grzyClothTool.Views
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"Failed to open URL: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show($"无法打开网址：{ex.Message}", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
         }
@@ -299,8 +299,8 @@ namespace grzyClothTool.Views
                 var mainProjectsFolder = PersistentSettingsHelper.Instance.MainProjectsFolder;
                 if (string.IsNullOrEmpty(mainProjectsFolder))
                 {
-                    Show("Please configure the main projects folder in settings first.", 
-                         "Configuration Required", 
+                    Show("请先在设置中配置主项目文件夹。", 
+                         "需要配置", 
                          CustomMessageBoxButtons.OKOnly, 
                          CustomMessageBoxIcon.Warning);
                     return;
@@ -308,8 +308,8 @@ namespace grzyClothTool.Views
 
                 if (!Directory.Exists(mainProjectsFolder))
                 {
-                    Show($"Main projects folder does not exist: {mainProjectsFolder}\n\nPlease update it in settings.", 
-                         "Folder Not Found", 
+                    Show($"主项目文件夹不存在：{mainProjectsFolder}\n\n请在设置中更新它。", 
+                         "未找到文件夹", 
                          CustomMessageBoxButtons.OKOnly, 
                          CustomMessageBoxIcon.Warning);
                     return;
@@ -326,8 +326,8 @@ namespace grzyClothTool.Views
 
                 if (projectName.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
                 {
-                    Show("Project name contains invalid characters. Please choose a different name.", 
-                         "Invalid Name", 
+                    Show("项目名称包含无效字符。请选择其他名称。", 
+                         "名称无效", 
                          CustomMessageBoxButtons.OKOnly, 
                          CustomMessageBoxIcon.Warning);
                     return;
@@ -367,15 +367,15 @@ namespace grzyClothTool.Views
                 
                 LoadRecentProjects();
 
-                var projectType = isExternal ? "External" : "Self-contained";
-                LogHelper.Log($"Created new {projectType} project: {projectName} at {projectFolder}");
+                var projectType = isExternal ? "外部引用" : "自包含";
+                LogHelper.Log($"已创建新的{projectType}项目：{projectName}（位于 {projectFolder}）");
                 MainWindow.NavigationHelper.Navigate("Project");
             }
             catch (Exception ex)
             {
-                LogHelper.Log($"Failed to create new project: {ex.Message}", Views.LogType.Error);
-                Show($"Failed to create new project: {ex.Message}", 
-                     "Error", 
+                LogHelper.Log($"创建新项目失败：{ex.Message}", Views.LogType.Error);
+                Show($"创建新项目失败：{ex.Message}", 
+                     "错误", 
                      CustomMessageBoxButtons.OKOnly, 
                      CustomMessageBoxIcon.Error);
             }
@@ -405,7 +405,7 @@ namespace grzyClothTool.Views
             {
                 OpenFileDialog openFileDialog = new()
                 {
-                    Title = "Open Save File",
+                    Title = "打开存档文件",
                     Filter = "Save files (*.json)|*.json|All files (*.*)|*.*",
                     Multiselect = false
                 };
@@ -424,8 +424,8 @@ namespace grzyClothTool.Views
             }
             catch (Exception ex)
             {
-                Show($"Failed to load save: {ex.Message}", 
-                     "Error", 
+                Show($"加载存档失败：{ex.Message}", 
+                     "错误", 
                      CustomMessageBoxButtons.OKOnly, 
                      CustomMessageBoxIcon.Error);
             }
@@ -439,8 +439,8 @@ namespace grzyClothTool.Views
                 {
                     if (!File.Exists(filePath))
                     {
-                        Show("This save file no longer exists.", 
-                             "File Not Found", 
+                        Show("此存档文件已不存在。", 
+                             "未找到文件", 
                              CustomMessageBoxButtons.OKOnly, 
                              CustomMessageBoxIcon.Warning);
                         
@@ -462,8 +462,8 @@ namespace grzyClothTool.Views
                 }
                 catch (Exception ex)
                 {
-                    Show($"Failed to load save: {ex.Message}", 
-                         "Error", 
+                    Show($"加载存档失败：{ex.Message}", 
+                         "错误", 
                          CustomMessageBoxButtons.OKOnly, 
                          CustomMessageBoxIcon.Error);
                 }
@@ -489,11 +489,11 @@ namespace grzyClothTool.Views
                     
                     LoadRecentProjects();
                     
-                    LogHelper.Log($"Removed project from recent list: {projectName}");
+                    LogHelper.Log($"已从最近列表中移除项目：{projectName}");
                 }
                 catch (Exception ex)
                 {
-                    LogHelper.Log($"Failed to remove recent project: {ex.Message}", Views.LogType.Error);
+                    LogHelper.Log($"移除最近项目失败：{ex.Message}", Views.LogType.Error);
                 }
             }
         }
@@ -519,7 +519,7 @@ namespace grzyClothTool.Views
                     if (File.Exists(saveFile))
                     {
                         File.Delete(saveFile);
-                        LogHelper.Log($"Deleted old save file: {saveFile}");
+                        LogHelper.Log($"已删除旧存档文件：{saveFile}");
                     }
                 }
 
@@ -527,21 +527,21 @@ namespace grzyClothTool.Views
                 if (Directory.Exists(backupFolder))
                 {
                     Directory.Delete(backupFolder, recursive: true);
-                    LogHelper.Log($"Deleted old save backups folder: {backupFolder}");
+                    LogHelper.Log($"已删除旧的存档备份文件夹：{backupFolder}");
                 }
 
                 var assetsFolder = Path.Combine(projectFolder, GlobalConstants.ASSETS_FOLDER_NAME);
                 if (Directory.Exists(assetsFolder))
                 {
                     Directory.Delete(assetsFolder, recursive: true);
-                    LogHelper.Log($"Deleted old assets folder: {assetsFolder}");
+                    LogHelper.Log($"已删除旧的资源文件夹：{assetsFolder}");
                 }
 
-                LogHelper.Log($"Cleared project folder for overwrite: {projectFolder}");
+                LogHelper.Log($"已清理项目文件夹以进行覆盖：{projectFolder}");
             }
             catch (Exception ex)
             {
-                LogHelper.Log($"Warning: Could not fully clear project folder: {ex.Message}", LogType.Warning);
+                LogHelper.Log($"警告：无法完全清理项目文件夹：{ex.Message}", LogType.Warning);
             }
         }
 

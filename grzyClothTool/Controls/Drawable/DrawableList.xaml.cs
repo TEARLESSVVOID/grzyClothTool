@@ -450,7 +450,7 @@ namespace grzyClothTool.Controls
 
                 if (!addon.CanFitDrawables(selectedDrawables))
                 {
-                    Show("The selected addon cannot fit the selected drawables.", "Addon full", CustomMessageBoxButtons.OKOnly);
+                    Show("所选附加包无法容纳选中的模型。", "附加包已满", CustomMessageBoxButtons.OKOnly);
                     return;
                 }
 
@@ -596,12 +596,12 @@ namespace grzyClothTool.Controls
                 MainWindow.AddonManager.Addons.Sort(true);
                 
                 SaveHelper.SetUnsavedChanges(true);
-                LogHelper.Log($"Duplicated drawable '{drawable.Name}' to opposite gender ({oppositeGender}) - new drawable is {newDrawable.Name}");
+                LogHelper.Log($"已将模型'{drawable.Name}'复制到相反性别（{oppositeGender}）- 新模型为 {newDrawable.Name}");
             }
             catch (Exception ex)
             {
-                LogHelper.Log($"Error duplicating drawable to opposite gender: {ex.Message}", Views.LogType.Error);
-                Show($"Failed to duplicate drawable: {ex.Message}", "Error", CustomMessageBoxButtons.OKOnly, CustomMessageBoxIcon.Error);
+                LogHelper.Log($"复制模型到相反性别时出错：{ex.Message}", Views.LogType.Error);
+                Show($"复制模型失败：{ex.Message}", "错误", CustomMessageBoxButtons.OKOnly, CustomMessageBoxIcon.Error);
             }
         }
 
@@ -612,7 +612,7 @@ namespace grzyClothTool.Controls
 
             OpenFileDialog files = new()
             {
-                Title = $"Select drawable file to replace '{drawable.Name}'",
+                Title = $"选择模型文件以替换'{drawable.Name}'",
                 Filter = "Drawable files (*.ydd)|*.ydd",
                 Multiselect = false
             };
@@ -627,12 +627,12 @@ namespace grzyClothTool.Controls
                     SaveHelper.SetUnsavedChanges(true);
 
                     CWHelper.SendDrawableUpdateToPreview(e);
-                    LogHelper.Log($"Replaced drawable '{drawable.Name}' with new file", Views.LogType.Info);
+                    LogHelper.Log($"已将模型'{drawable.Name}'替换为新文件", Views.LogType.Info);
                 }
                 catch (Exception ex)
                 {
-                    LogHelper.Log($"Failed to replace drawable: {ex.Message}", Views.LogType.Error);
-                    Show($"Failed to replace drawable: {ex.Message}", "Error", CustomMessageBoxButtons.OKOnly, CustomMessageBoxIcon.Error);
+                    LogHelper.Log($"替换模型失败：{ex.Message}", Views.LogType.Error);
+                    Show($"替换模型失败：{ex.Message}", "错误", CustomMessageBoxButtons.OKOnly, CustomMessageBoxIcon.Error);
                 }
             }
         }
@@ -649,9 +649,9 @@ namespace grzyClothTool.Controls
             {
                 Title = tag switch
                 {
-                    "DDS" or "PNG" => $"Select the folder to export textures as {tag}",
-                    "YTD" => "Select the folder to export drawable with textures",
-                    _ => "Select the folder to export drawable"
+                    "DDS" or "PNG" => $"选择以 {tag} 格式导出贴图的文件夹",
+                    "YTD" => "选择导出带贴图模型的文件夹",
+                    _ => "选择导出模型的文件夹"
                 },
                 Multiselect = false
             };
@@ -682,7 +682,7 @@ namespace grzyClothTool.Controls
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"An error occurred during export: {ex.Message}", "Export Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"导出时出错：{ex.Message}", "导出错误", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -913,7 +913,7 @@ namespace grzyClothTool.Controls
                         {
                             var oldGroup = droppedData.Group;
                             droppedData.Group = targetGroupName;
-                            LogHelper.Log($"Drawable '{droppedData.Name}' moved from group '{oldGroup ?? "Ungrouped"}' to '{targetGroupName}'");
+                            LogHelper.Log($"模型'{droppedData.Name}'已从分组'{oldGroup ?? "未分组"}'移动到'{targetGroupName}'");
                             SaveHelper.SetUnsavedChanges(true);
                         }
                         CleanupGhostLine();
@@ -936,7 +936,7 @@ namespace grzyClothTool.Controls
                     {
                         var oldGroup = droppedData.Group;
                         droppedData.Group = target.Group;
-                        LogHelper.Log($"Drawable '{droppedData.Name}' moved from group '{oldGroup ?? "Ungrouped"}' to '{target.Group ?? "Ungrouped"}'");
+                        LogHelper.Log($"模型'{droppedData.Name}'已从分组'{oldGroup ?? "未分组"}'移动到'{target.Group ?? "未分组"}'");
                         SaveHelper.SetUnsavedChanges(true);
                     }
 
@@ -999,7 +999,7 @@ namespace grzyClothTool.Controls
                             sameTypeDrawables[i].SetDrawableName();
                         }
 
-                        LogHelper.Log($"Drawable '{droppedData.Name}' moved from position {oldVisualIndex} to {newVisualIndex}");
+                        LogHelper.Log($"模型'{droppedData.Name}'已从位置 {oldVisualIndex} 移动到 {newVisualIndex}");
                         SaveHelper.SetUnsavedChanges(true);
 
                         DrawablesView?.Refresh();

@@ -1,4 +1,4 @@
-﻿namespace CodeWalker.Utils
+namespace CodeWalker.Utils
 {
     partial class TextInputForm
     {
@@ -77,7 +77,7 @@
             this.OkButton.Name = "OkButton";
             this.OkButton.Size = new System.Drawing.Size(75, 23);
             this.OkButton.TabIndex = 1;
-            this.OkButton.Text = "Ok";
+            this.OkButton.Text = "确定";
             this.OkButton.UseVisualStyleBackColor = true;
             this.OkButton.Click += new System.EventHandler(this.OkButton_Click);
             // 
@@ -88,7 +88,7 @@
             this.CancelThisButton.Name = "CancelThisButton";
             this.CancelThisButton.Size = new System.Drawing.Size(75, 23);
             this.CancelThisButton.TabIndex = 2;
-            this.CancelThisButton.Text = "Cancel";
+            this.CancelThisButton.Text = "取消";
             this.CancelThisButton.UseVisualStyleBackColor = true;
             this.CancelThisButton.Click += new System.EventHandler(this.CancelThisButton_Click);
             // 
@@ -101,7 +101,7 @@
             this.PromptLabel.Name = "PromptLabel";
             this.PromptLabel.Size = new System.Drawing.Size(636, 28);
             this.PromptLabel.TabIndex = 3;
-            this.PromptLabel.Text = "Please input text:";
+            this.PromptLabel.Text = "请输入文本：";
             // 
             // TextInputForm
             // 
@@ -114,7 +114,7 @@
             this.Controls.Add(this.MainTextBox);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "TextInputForm";
-            this.Text = "Text Input - CodeWalker by dexyfex";
+            this.Text = "文本输入 - CodeWalker by dexyfex";
             ((System.ComponentModel.ISupportInitialize)(this.MainTextBox)).EndInit();
             this.ResumeLayout(false);
 

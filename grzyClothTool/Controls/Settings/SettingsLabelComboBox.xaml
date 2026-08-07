@@ -36,7 +36,7 @@
         <TextBlock 
             Grid.Row="2" 
             Padding="5,2,5,0" 
-            d:Text="description for this combo box" 
+            d:Text="此组合框的说明" 
             TextWrapping="Wrap" 
             Text="{Binding Description, ElementName=MyLabelComboBox}" 
             FontStyle="Italic" 

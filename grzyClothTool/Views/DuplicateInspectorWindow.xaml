@@ -5,7 +5,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:icons="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF"
     mc:Ignorable="d"
-    Title="Duplicate Inspector" 
+    Title="重复检查器" 
     Height="700" 
     Width="900"
     WindowStartupLocation="CenterOwner"
@@ -54,12 +54,12 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0" Margin="0,0,0,20">
-            <TextBlock Text="Duplicate Inspector" 
+            <TextBlock Text="重复检查器" 
                       FontSize="24" 
                       FontWeight="Bold"
                       Foreground="{DynamicResource Brush900}"/>
             <TextBlock x:Name="SubtitleText"
-                      Text="Found X duplicate groups"
+                      Text="找到 X 个重复分组"
                       FontSize="14"
                       Foreground="{DynamicResource Brush600}"
                       Margin="0,4,0,0"/>
@@ -98,7 +98,7 @@
                                             <TextBlock FontSize="11"
                                                       FontWeight="Bold"
                                                       Foreground="White">
-                                                <Run Text="DUP" />
+                                                <Run Text="重复" />
                                                 <Run Text="{Binding Count, Mode=OneWay}" />
                                             </TextBlock>
                                         </Border>
@@ -115,7 +115,7 @@
                                         </StackPanel>
                                         
                                         <Button Grid.Column="2"
-                                               Content="Delete All Except First"
+                                               Content="删除除第一个外的全部"
                                                Tag="{Binding}"
                                                Click="DeleteGroupExceptFirst_Click"
                                                Style="{StaticResource ActionButton}"
@@ -169,13 +169,13 @@
                                                     <StackPanel Grid.Column="1" 
                                                               Orientation="Horizontal"
                                                               VerticalAlignment="Center">
-                                                        <Button Content="Open"
+                                                        <Button Content="打开"
                                                                Tag="{Binding}"
                                                                Click="OpenItem_Click"
                                                                Style="{StaticResource ActionButton}"
                                                                Padding="8,4"
                                                                FontSize="10"/>
-                                                        <Button Content="Delete"
+                                                        <Button Content="删除"
                                                                Tag="{Binding}"
                                                                Click="DeleteItem_Click"
                                                                Style="{StaticResource ActionButton}"
@@ -211,17 +211,17 @@
         <Grid Grid.Row="2"
               Margin="0,16,0,0">
                 <Button x:Name="DeleteAllDuplicatesButton"
-                        Content="Delete All Duplicates"
+                        Content="删除全部重复项"
                         Click="DeleteAllDuplicates_Click"
                         Style="{StaticResource ActionButton}"
                         HorizontalAlignment="Left"/>
 
             <StackPanel Orientation="Horizontal" 
                         HorizontalAlignment="Right">
-                <Button Content="Refresh"
+                <Button Content="刷新"
                         Click="Refresh_Click"
                         Style="{StaticResource ActionButton}"/>
-                <Button Content="Close"
+                <Button Content="关闭"
                         Click="Close_Click"
                         Style="{StaticResource ActionButton}"
                         Margin="0"/>

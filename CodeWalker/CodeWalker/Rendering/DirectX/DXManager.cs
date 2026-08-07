@@ -137,7 +137,7 @@ namespace CodeWalker.Rendering
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Unable to initialise DirectX11.\n" + ex.Message, "CodeWalker - Error!");
+                MessageBox.Show("无法初始化 DirectX11。\n" + ex.Message, "CodeWalker - 错误！");
                 return false;
             }
         }
@@ -309,7 +309,7 @@ namespace CodeWalker.Rendering
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("Error setting main render target!\n" + ex.ToString());
+                    MessageBox.Show("设置主渲染目标失败！\n" + ex.ToString());
                     ok = false;
                 }
 
@@ -330,7 +330,7 @@ namespace CodeWalker.Rendering
                     }
                     catch (Exception ex)
                     {
-                        MessageBox.Show("Error presenting swap chain!\n" + ex.ToString());
+                        MessageBox.Show("呈现交换链失败！\n" + ex.ToString());
                     }
                 }
 

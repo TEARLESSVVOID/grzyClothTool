@@ -29,7 +29,7 @@ namespace grzyClothTool.Controls
             get
             {
                 var b = GetDefaultButton();
-                b.Content = nameof(OK);
+                b.Content = "确定";
                 b.Click += delegate { result = CustomMessageBoxResult.OK; Close(); };
                 return b;
             }
@@ -39,7 +39,7 @@ namespace grzyClothTool.Controls
             get
             {
                 var b = GetDefaultButton();
-                b.Content = nameof(Cancel);
+                b.Content = "取消";
                 b.Click += delegate { result = CustomMessageBoxResult.Cancel; Close(); };
                 return b;
             }
@@ -49,7 +49,7 @@ namespace grzyClothTool.Controls
             get
             {
                 var b = GetDefaultButton();
-                b.Content = nameof(Yes);
+                b.Content = "是";
                 b.Click += delegate { result = CustomMessageBoxResult.Yes; Close(); };
                 return b;
             }
@@ -59,7 +59,7 @@ namespace grzyClothTool.Controls
             get
             {
                 var b = GetDefaultButton();
-                b.Content = nameof(No);
+                b.Content = "否";
                 b.Click += delegate { result = CustomMessageBoxResult.No; Close(); };
                 return b;
             }
@@ -69,7 +69,7 @@ namespace grzyClothTool.Controls
             get
             {
                 var b = GetDefaultButton();
-                b.Content = "Open Folder";
+                b.Content = "打开文件夹";
                 b.Click += delegate { result = CustomMessageBoxResult.OpenFolder; Close(); };
                 return b;
             }
@@ -80,7 +80,7 @@ namespace grzyClothTool.Controls
             get
             {
                 var b = GetDefaultButton();
-                b.Content = "Delete";
+                b.Content = "删除";
                 b.Click += delegate { result = CustomMessageBoxResult.Delete; Close(); };
                 return b;
             }
@@ -91,7 +91,7 @@ namespace grzyClothTool.Controls
             get
             {
                 var b = GetDefaultButton();
-                b.Content = "Replace";
+                b.Content = "替换";
                 b.Click += delegate { result = CustomMessageBoxResult.Replace; Close(); };
                 return b;
             }
@@ -102,7 +102,7 @@ namespace grzyClothTool.Controls
             get
             {
                 var b = GetDefaultButton();
-                b.Content = "Male";
+                b.Content = "男性";
                 b.Click += delegate { result = CustomMessageBoxResult.Male; Close(); };
                 return b;
             }
@@ -113,7 +113,7 @@ namespace grzyClothTool.Controls
             get
             {
                 var b = GetDefaultButton();
-                b.Content = "Female";
+                b.Content = "女性";
                 b.Click += delegate { result = CustomMessageBoxResult.Female; Close(); };
                 return b;
             }

@@ -1,4 +1,4 @@
-﻿namespace CodeWalker.Utils
+namespace CodeWalker.Utils
 {
     partial class KeyBindForm
     {
@@ -43,7 +43,7 @@
             this.CancellButton.Size = new System.Drawing.Size(75, 23);
             this.CancellButton.TabIndex = 0;
             this.CancellButton.TabStop = false;
-            this.CancellButton.Text = "Cancel";
+            this.CancellButton.Text = "取消";
             this.CancellButton.UseVisualStyleBackColor = true;
             this.CancellButton.Click += new System.EventHandler(this.CancellButton_Click);
             // 
@@ -56,7 +56,7 @@
             this.OkButton.Size = new System.Drawing.Size(75, 23);
             this.OkButton.TabIndex = 1;
             this.OkButton.TabStop = false;
-            this.OkButton.Text = "Ok";
+            this.OkButton.Text = "确定";
             this.OkButton.UseVisualStyleBackColor = true;
             this.OkButton.Click += new System.EventHandler(this.OkButton_Click);
             // 
@@ -67,7 +67,7 @@
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(109, 13);
             this.label1.TabIndex = 2;
-            this.label1.Text = "Press the key to bind:";
+            this.label1.Text = "按下要绑定的按键：";
             // 
             // KeyLabel
             // 
@@ -97,7 +97,7 @@
             this.MinimizeBox = false;
             this.Name = "KeyBindForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Bind Key - CodeWalker";
+            this.Text = "绑定按键 - CodeWalker";
             this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.KeyBindForm_KeyDown);
             this.PreviewKeyDown += new System.Windows.Forms.PreviewKeyDownEventHandler(this.KeyBindForm_PreviewKeyDown);
             this.ResumeLayout(false);
